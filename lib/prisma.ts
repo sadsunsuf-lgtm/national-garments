@@ -17,6 +17,9 @@ function createClient() {
   }
   return new PrismaClient({
     adapter: new PrismaPg({ connectionString, maxUses: 1 }),
+    // The database is far away (USA), so give multi-step saves like placing an
+    // order more time than Prisma's default 5 seconds.
+    transactionOptions: { maxWait: 15000, timeout: 30000 },
     log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
   })
 }
