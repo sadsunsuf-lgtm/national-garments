@@ -92,8 +92,8 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                Email:{' '}
-                <a href={`mailto:${STORE_INFO.email}`} className="break-all hover:text-white hover:underline">
+                Email:
+                <a href={`mailto:${STORE_INFO.email}`} className="block whitespace-nowrap hover:text-white hover:underline">
                   {STORE_INFO.email}
                 </a>
               </li>

@@ -111,7 +111,7 @@ export function SiteHeaderClient({ user }: { user: HeaderUser | null }) {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search frock, kurta, denim..."
+                placeholder="Search outfits..."
                 className="w-40 rounded-lg xl:w-52 border border-stone-300 bg-white py-1.5 pl-3 pr-9 text-sm text-stone-900 placeholder:text-stone-500 focus:border-[#0F4C3A] focus:outline-none"
               />
               <button
@@ -171,7 +171,7 @@ export function SiteHeaderClient({ user }: { user: HeaderUser | null }) {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search frock, kurta, denim..."
+              placeholder="Search outfits..."
               className="flex-1 rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-900"
             />
             <button
