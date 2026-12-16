@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Noor Chikankari 3-Piece - PLACEHOLDER product image">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F4EF"/>
+      <stop offset="100%" stop-color="#E7E2D8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg)"/>
+  <rect x="24" y="24" width="552" height="672" rx="18" fill="none" stroke="#57534E" stroke-opacity="0.18" stroke-width="2"/>
+  <rect x="40" y="42" width="138" height="30" rx="15" fill="#57534E"/>
+  <text x="109" y="62" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#FFFFFF">PLACEHOLDER</text>
+  
+      <path d="M220 130 L265 115 L335 115 L380 130 L430 225 L395 245 L368 185 L376 470 L224 470 L232 185 L205 245 L170 225 Z" fill="#FAF7F2" stroke="#57534E" stroke-width="3"/>
+      <path d="M275 115 Q300 155 325 115" fill="none" stroke="#78716C" stroke-width="4"/>
+      <rect x="282" y="145" width="36" height="90" rx="6" fill="none" stroke="#78716C" stroke-width="2.5" stroke-dasharray="4 4"/>
+      <line x1="224" y1="452" x2="376" y2="452" stroke="#78716C" stroke-width="6"/>
+      <path d="M185 490 Q300 520 415 490 L405 535 Q300 560 195 535 Z" fill="#FAF7F2" opacity="0.82"/>
+    
+  <text x="300" y="635" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#1C1917">Noor Chikankari 3-Piece</text>
+  <text x="300" y="665" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#57534E">Zardozi Studio (PLACEHOLDER)</text>
+</svg>

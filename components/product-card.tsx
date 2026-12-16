@@ -1,0 +1,88 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { formatPkr, parseImagesJson } from '@/lib/format'
+
+export interface ProductCardData {
+  id: string
+  slug: string
+  title: string
+  fabric: string
+  pieceCount: string
+  pricePkr: number
+  compareAtPkr: number | null
+  isPlaceholder: boolean
+  imagesJson: string
+  brand: {
+    name: string
+    slug: string
+  }
+  category: {
+    name: string
+    slug: string
+  }
+  variants: {
+    id: string
+    size: string
+    stock: number
+    priceOverridePkr?: number | null
+  }[]
+}
+
+function sizeRangeLabel(sizes: string[]) {
+  if (sizes.length === 0) return ''
+  if (sizes.length === 1) return `Size ${sizes[0]}`
+  const numeric = sizes.every((s) => /^\d+$/.test(s))
+  if (numeric) {
+    const nums = sizes.map(Number).sort((a, b) => a - b)
+    const isRun = nums.every((n, i) => i === 0 || n - nums[i - 1] === 2)
+    if (isRun) return `Sizes ${nums[0]}\u2013${nums[nums.length - 1]}`
+    return `Sizes ${nums.join(', ')}`
+  }
+  return `Sizes ${sizes.join(', ')}`
+}
+
+export function ProductCard({ product }: { product: ProductCardData }) {
+  const images = parseImagesJson(product.imagesJson)
+  const totalStock = product.variants.reduce((sum, v) => sum + v.stock, 0)
+  const sizes = Array.from(new Set(product.variants.map((v) => v.size)))
+  const prices = product.variants.map((v) => v.priceOverridePkr ?? product.pricePkr)
+  const minPrice = prices.length ? Math.min(...prices) : product.pricePkr
+  const maxPrice = prices.length ? Math.max(...prices) : product.pricePkr
+
+  return (
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white transition hover:border-stone-400 hover:shadow-md">
+      <Link
+        href={`/products/${product.slug}`}
+        className="relative block aspect-[3/4] overflow-hidden bg-stone-50"
+      >
+        <Image
+          src={images[0]}
+          alt={product.title}
+          width={360}
+          height={480}
+          sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+          className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02]"
+        />
+        {totalStock === 0 && (
+          <span className="absolute left-2 top-2 rounded-full bg-stone-900 px-2 py-0.5 text-[11px] font-bold text-white">
+            Sold Out
+          </span>
+        )}
+      </Link>
+
+      <div className="flex flex-1 flex-col gap-1 p-3">
+        <Link href={`/products/${product.slug}`}>
+          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-stone-950 group-hover:text-[#0F4C3A]">
+            {product.title}
+          </h3>
+        </Link>
+        {sizes.length > 0 && <p className="text-xs text-stone-600">{sizeRangeLabel(sizes)}</p>}
+        <p className="mt-auto pt-1 text-sm font-bold text-stone-950">
+          {minPrice === maxPrice
+            ? formatPkr(minPrice)
+            : `${formatPkr(minPrice)} \u2013 ${formatPkr(maxPrice)}`}
+        </p>
+      </div>
+    </article>
+  )
+}

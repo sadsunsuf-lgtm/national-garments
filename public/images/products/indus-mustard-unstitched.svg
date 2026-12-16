@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Sarson Block-Print Lawn - PLACEHOLDER product image">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF6ED"/>
+      <stop offset="100%" stop-color="#EDE3CC"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg)"/>
+  <rect x="24" y="24" width="552" height="672" rx="18" fill="none" stroke="#92400E" stroke-opacity="0.18" stroke-width="2"/>
+  <rect x="40" y="42" width="138" height="30" rx="15" fill="#92400E"/>
+  <text x="109" y="62" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#FFFFFF">PLACEHOLDER</text>
+  
+      <rect x="170" y="130" width="260" height="115" rx="10" fill="#B45309" stroke="#92400E" stroke-width="3"/>
+      <rect x="190" y="265" width="260" height="115" rx="10" fill="#B45309" opacity="0.88" stroke="#92400E" stroke-width="3"/>
+      <rect x="150" y="400" width="260" height="115" rx="10" fill="#B45309" opacity="0.72" stroke="#92400E" stroke-width="3"/>
+      <circle cx="300" cy="187" r="26" fill="none" stroke="#FEF3C7" stroke-width="3"/>
+      <line x1="210" y1="322" x2="430" y2="322" stroke="#FEF3C7" stroke-width="3" stroke-dasharray="10 6"/>
+      <line x1="170" y1="457" x2="390" y2="457" stroke="#FEF3C7" stroke-width="3"/>
+    
+  <text x="300" y="635" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#1C1917">Sarson Block-Print Lawn</text>
+  <text x="300" y="665" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#57534E">Indus Looms (PLACEHOLDER)</text>
+</svg>

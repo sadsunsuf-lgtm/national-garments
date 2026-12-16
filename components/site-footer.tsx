@@ -1,0 +1,114 @@
+import Link from 'next/link'
+import { STORE_INFO, isBankTransferReady } from '@/lib/store-info'
+import { whatsappLink } from './whatsapp-button'
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-auto border-t border-stone-200 bg-stone-950 text-stone-200">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <div className="flex items-center gap-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo-mark.svg" alt="" width={40} height={40} className="h-10 w-10" />
+              <p className="font-serif text-xl font-bold text-white">National Garments</p>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-stone-300">
+              Kids&apos; clothing: Baby Flora for girls and National Garments for boys. Prices in Pakistani Rupees (PKR).
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-stone-400">
+              Shop
+            </h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <Link href="/shop?category=girls" className="hover:text-white hover:underline">
+                  Girls (Baby Flora)
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop?category=boys" className="hover:text-white hover:underline">
+                  Boys
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop" className="hover:text-white hover:underline">
+                  All Products
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-stone-400">
+              Customer Services
+            </h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <Link href="/orders/track" className="hover:text-white hover:underline">
+                  Track COD Order
+                </Link>
+              </li>
+              <li>
+                <Link href="/checkout" className="hover:text-white hover:underline">
+                  Checkout &amp; Shipping Rates
+                </Link>
+              </li>
+              <li>
+                <Link href="/brands" className="hover:text-white hover:underline">
+                  Our Brands
+                </Link>
+              </li>
+              <li>
+                <Link href="/account" className="hover:text-white hover:underline">
+                  My Account &amp; Addresses
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-stone-400">
+              Contact
+            </h2>
+            <ul className="mt-3 space-y-2 text-sm text-stone-300">
+              <li>
+                Phone:{' '}
+                <a href={`tel:${STORE_INFO.phoneIntl}`} className="hover:text-white hover:underline">
+                  {STORE_INFO.phone}
+                </a>
+              </li>
+              <li>
+                WhatsApp:{' '}
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white hover:underline"
+                >
+                  {STORE_INFO.phone}
+                </a>
+              </li>
+              <li>
+                Email:{' '}
+                <a href={`mailto:${STORE_INFO.email}`} className="break-all hover:text-white hover:underline">
+                  {STORE_INFO.email}
+                </a>
+              </li>
+              <li>
+                Payment: Cash on Delivery{isBankTransferReady() ? ' or bank transfer (Meezan Bank)' : ''}
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-stone-800 pt-6 text-xs text-stone-400 sm:flex-row sm:items-center">
+          <p>© 2026 National Garments. Prices in Pakistani Rupees (PKR).</p>
+          
+        </div>
+      </div>
+    </footer>
+  )
+}

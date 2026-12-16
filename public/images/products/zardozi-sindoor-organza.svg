@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Gulbahar Organza Formal - PLACEHOLDER product image">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF5F2"/>
+      <stop offset="100%" stop-color="#EFE0D8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg)"/>
+  <rect x="24" y="24" width="552" height="672" rx="18" fill="none" stroke="#9A3412" stroke-opacity="0.18" stroke-width="2"/>
+  <rect x="40" y="42" width="138" height="30" rx="15" fill="#9A3412"/>
+  <text x="109" y="62" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#FFFFFF">PLACEHOLDER</text>
+  
+      <path d="M240 120 L360 120 L385 230 L215 230 Z" fill="#9F2B23" stroke="#9A3412" stroke-width="3"/>
+      <path d="M215 245 L385 245 L455 535 Q300 565 145 535 Z" fill="#9F2B23" stroke="#9A3412" stroke-width="3"/>
+      <path d="M165 505 Q300 535 435 505" fill="none" stroke="#EAB308" stroke-width="8"/>
+      <path d="M250 140 Q300 185 350 140" fill="none" stroke="#EAB308" stroke-width="3"/>
+    
+  <text x="300" y="635" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#1C1917">Gulbahar Organza Formal</text>
+  <text x="300" y="665" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#57534E">Zardozi Studio (PLACEHOLDER)</text>
+</svg>

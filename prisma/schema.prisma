@@ -1,0 +1,196 @@
+// Neon Postgres (project rough-dust-51190279, branch "production").
+// DATABASE_URL          = pooled connection (app queries)
+// DATABASE_URL_UNPOOLED = direct connection (prisma db push / migrations)
+// Both are written to .env by `neon deploy` / `neon env pull`.
+// The old local SQLite schema is kept in prisma/schema.sqlite.prisma.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  phone        String?
+  passwordHash String
+  role         String    @default("CUSTOMER") // CUSTOMER | ADMIN
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  addresses    Address[]
+  orders       Order[]
+}
+
+model Address {
+  id            String   @id @default(cuid())
+  userId        String
+  label         String   @default("Home")
+  fullName      String
+  phone         String
+  city          String
+  province      String
+  area          String
+  streetAddress String
+  postalCode    String?
+  isDefault     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Brand {
+  id            String    @id @default(cuid())
+  name          String
+  slug          String    @unique
+  tagline       String
+  originCity    String
+  description   String
+  isPlaceholder Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  products      Product[]
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String
+  sortOrder   Int       @default(0)
+  products    Product[]
+}
+
+model Product {
+  id               String           @id @default(cuid())
+  brandId          String
+  categoryId       String
+  title            String
+  slug             String           @unique
+  description      String
+  fabric           String
+  pieceCount       String           @default("3-Piece")
+  careInstructions String           @default("Dry clean or gentle cold wash")
+  pricePkr         Int
+  compareAtPkr     Int?
+  isFeatured       Boolean          @default(false)
+  isActive         Boolean          @default(true)
+  isPlaceholder    Boolean          @default(true)
+  imagesJson       String
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  brand            Brand            @relation(fields: [brandId], references: [id])
+  category         Category         @relation(fields: [categoryId], references: [id])
+  variants         ProductVariant[]
+  orderItems       OrderItem[]
+
+  @@index([brandId])
+  @@index([categoryId])
+  @@index([isActive, isFeatured])
+}
+
+model ProductVariant {
+  id               String      @id @default(cuid())
+  productId        String
+  sku              String      @unique
+  size             String
+  colorName        String
+  colorHex         String
+  stock            Int         @default(0)
+  priceOverridePkr Int?
+  product          Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderItems       OrderItem[]
+
+  @@index([productId])
+}
+
+model PromoCode {
+  id             String    @id @default(cuid())
+  code           String    @unique
+  description    String
+  discountType   String    // PERCENT | FIXED_PKR
+  discountValue  Int
+  minOrderPkr    Int       @default(0)
+  maxDiscountPkr Int?
+  isActive       Boolean   @default(true)
+  expiresAt      DateTime?
+  usageCount     Int       @default(0)
+  maxUses        Int?
+  createdAt      DateTime  @default(now())
+}
+
+model Order {
+  id               String               @id @default(cuid())
+  orderNumber      String               @unique
+  userId           String?
+  customerName     String
+  customerEmail    String
+  customerPhone    String
+  shippingCity     String
+  shippingProvince String
+  shippingArea     String
+  shippingAddress  String
+  deliveryNotes    String?
+  paymentMethod    String               // COD | BANK_TRANSFER | JAZZCASH | EASYPAISA | CARD_GATEWAY
+  paymentStatus    String               // UNPAID_COD | PENDING | PAID | FAILED | REFUNDED
+  paymentProvider  String
+  paymentReference String?
+  accessTokenHash  String?              // sha256 of the secret receipt link token
+  orderStatus      String               @default("PENDING_CONFIRMATION") // PENDING_CONFIRMATION | CONFIRMED | DISPATCHED | DELIVERED | CANCELLED
+  subtotalPkr      Int
+  discountPkr      Int                  @default(0)
+  shippingFeePkr   Int                  @default(0)
+  codFeePkr        Int                  @default(0)
+  totalPkr         Int
+  promoCode        String?
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  user             User?                @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items            OrderItem[]
+  transactions     PaymentTransaction[]
+
+  @@index([userId])
+  @@index([orderNumber])
+  @@index([orderStatus])
+}
+
+model OrderItem {
+  id           String         @id @default(cuid())
+  orderId      String
+  productId    String
+  variantId    String
+  productTitle String
+  brandName    String
+  sku          String
+  size         String
+  colorName    String
+  unitPricePkr Int
+  quantity     Int
+  lineTotalPkr Int
+  order        Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product      Product        @relation(fields: [productId], references: [id])
+  variant      ProductVariant @relation(fields: [variantId], references: [id])
+
+  @@index([orderId])
+}
+
+model PaymentTransaction {
+  id                    String   @id @default(cuid())
+  orderId               String
+  provider              String
+  method                String
+  status                String
+  amountPkr             Int
+  providerTransactionId String?
+  rawPayloadSummary     String?
+  createdAt             DateTime @default(now())
+  order                 Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}

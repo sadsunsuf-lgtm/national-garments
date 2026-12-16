@@ -1,69 +1,145 @@
-import Image from "next/image";
+import { Suspense } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowRight, Shirt, Sparkles } from 'lucide-react'
+import { getCatalogData } from '@/lib/catalog'
+import { ProductCard } from '@/components/product-card'
 
-export default function Home() {
+const SECTIONS = [
+  {
+    slug: 'girls',
+    title: 'Girls (Baby Flora)',
+    image: '/images/kids/girls/baby-flora-02.jpg',
+  },
+  {
+    slug: 'boys',
+    title: 'Boys',
+    image: '/images/kids/boys/boys-07.jpg',
+  },
+]
+
+async function SectionProducts({ category, title }: { category: string; title: string }) {
+  const { products } = await getCatalogData({ category, featuredOnly: true })
+  if (products.length === 0) return null
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <section aria-labelledby={`${category}-heading`} className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h2 id={`${category}-heading`} className="font-serif text-2xl font-bold text-stone-950 sm:text-3xl">
+          {title}
+        </h2>
+        <Link
+          href={`/shop?category=${category}`}
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F4C3A] hover:underline"
+        >
+          <span>View all</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
+
+      <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        {products.slice(0, 4).map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export default function HomePage() {
+  return (
+    <div>
+      <section className="relative overflow-hidden border-b border-stone-200 bg-gradient-to-br from-[#FAF8F5] via-[#F3EFE8] to-[#E8E0D2]">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-16">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-900/20 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0F4C3A] shadow-2xs">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Kids&apos; clothing for girls &amp; boys</span>
+            </div>
+
+            <h1 className="mt-5 font-serif text-4xl font-bold leading-tight tracking-tight text-stone-950 sm:text-5xl">
+              Pretty Outfits for Girls &amp; Smart Suits for Boys
+            </h1>
+
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-stone-700 sm:text-lg">
+              Shop the Baby Flora collection for girls, and kurta shalwar and waistcoat sets for boys from
+              National Garments. All prices are in Pakistani Rupees.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href="/shop?category=girls"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#0F4C3A] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#0B3A2C]"
+              >
+                <span>Shop Girls (Baby Flora)</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/shop?category=boys"
+                className="inline-flex items-center gap-2 rounded-lg border border-stone-400 bg-white px-6 py-3 text-sm font-semibold text-stone-900 hover:bg-stone-50"
+              >
+                <span>Shop Boys</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-3 border-t border-stone-300/70 pt-6 sm:grid-cols-2">
+              <div className="flex items-start gap-2.5">
+                <Shirt className="mt-0.5 h-5 w-5 shrink-0 text-[#0F4C3A]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-bold text-stone-950">Girls: Rs. 1,400 – Rs. 1,600</p>
+                  <p className="text-xs text-stone-600">Sizes 18–22: Rs. 1,400 · Sizes 24–28: Rs. 1,600</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Shirt className="mt-0.5 h-5 w-5 shrink-0 text-[#0F4C3A]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-bold text-stone-950">Boys: Rs. 2,000</p>
+                  <p className="text-xs text-stone-600">Same price for every size</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="mx-auto grid max-w-md grid-cols-2 gap-4">
+              {SECTIONS.map((section, i) => (
+                <Link
+                  key={section.slug}
+                  href={`/shop?category=${section.slug}`}
+                  className={`overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-md transition hover:-translate-y-0.5 ${
+                    i === 1 ? 'mt-6' : ''
+                  }`}
+                >
+                  <Image
+                    src={section.image}
+                    alt={`${section.title} collection`}
+                    width={360}
+                    height={480}
+                    priority
+                    sizes="(min-width: 1024px) 220px, 45vw"
+                    className="aspect-[3/4] w-full object-cover object-top"
+                  />
+                  <p className="px-3 py-2 text-center text-sm font-semibold text-stone-900">
+                    {section.title}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
+
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-stone-600 sm:px-6 lg:px-8">
+            Loading collections...
+          </div>
+        }
+      >
+        <SectionProducts category="girls" title="Girls (Baby Flora)" />
+        <SectionProducts category="boys" title="Boys" />
+      </Suspense>
     </div>
-  );
+  )
 }
