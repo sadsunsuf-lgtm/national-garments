@@ -17,6 +17,9 @@
       "service": "national-garments"
     }
   ],
+  // Keep variables added in the Cloudflare dashboard when a new version deploys.
+  // Put DATABASE_URL and AUTH_SECRET there as type "Secret".
+  "keep_vars": true,
   "vars": {
     "AUTH_TRUST_HOST": "true"
   }
