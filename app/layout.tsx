@@ -8,6 +8,9 @@ import { SiteHeaderClient } from '@/components/site-header-client'
 import { SiteFooter } from '@/components/site-footer'
 import { WhatsAppButton } from '@/components/whatsapp-button'
 
+// Pages show live stock and orders from the database, so render them on each visit.
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'National Garments | Kids\' Clothing for Girls (Baby Flora) & Boys',
   description:

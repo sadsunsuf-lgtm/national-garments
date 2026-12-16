@@ -47,3 +47,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .neon
+
+# Cloudflare
+.open-next
+.wrangler
+.dev.vars*
+!.dev.vars.example

@@ -1,8 +1,8 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components / partial prerendering are off: Cloudflare (OpenNext)
+  // does not fully support them yet. Every page is rendered fresh per visit.
   // Lets you open the dev site from your phone on the same Wi-Fi
   // (e.g. http://192.168.1.37:3001). Only used by `npm run dev`.
   allowedDevOrigins: ['192.168.1.37', '192.168.1.*', '192.168.0.*'],
