@@ -1,16 +1,14 @@
 import { PrismaClient } from '@prisma/client'
-import { PrismaNeon } from '@prisma/adapter-neon'
 import { PrismaPg } from '@prisma/adapter-pg'
 import { getCloudflareContext } from '@opennextjs/cloudflare'
 
 // The database is Postgres on Neon (DATABASE_URL in .env locally, and a
 // secret in Cloudflare).
 //
-// - On Cloudflare: Neon's serverless driver (WebSocket). One client per visitor
-//   request, so all queries of a page share one connection. A connection
+// - On Cloudflare: one client per visitor request, so the queries of a page
+//   share a few connections instead of opening one per query. A connection
 //   cannot be shared between two requests on Cloudflare.
-// - On your computer (npm run dev / start): the normal Postgres driver, with
-//   one shared client.
+// - On your computer (npm run dev / start): one shared client.
 
 const isCloudflare =
   typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers'
@@ -22,9 +20,11 @@ function connectionString() {
 }
 
 function createClient() {
-  const adapter = isCloudflare
-    ? new PrismaNeon({ connectionString: connectionString() })
-    : new PrismaPg({ connectionString: connectionString() })
+  const adapter = new PrismaPg({
+    connectionString: connectionString(),
+    // Small pool per request on Cloudflare; normal pool on your computer.
+    max: isCloudflare ? 3 : 10,
+  })
   return new PrismaClient({
     adapter,
     log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
