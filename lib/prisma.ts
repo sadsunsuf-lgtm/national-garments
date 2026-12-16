@@ -1,22 +1,32 @@
 import { PrismaClient } from '@prisma/client'
 import { PrismaPg } from '@prisma/adapter-pg'
-import { cache } from 'react'
+import { getCloudflareContext } from '@opennextjs/cloudflare'
 
 // The database is Postgres on Neon (DATABASE_URL in .env locally, and a
-// secret in Cloudflare). The pg driver adapter works both in Node (npm run dev)
-// and on Cloudflare Workers.
+// secret in Cloudflare).
 //
-// On Cloudflare a database connection cannot be shared between two visitors'
-// requests, so a fresh client is made per request (React `cache` reuses it
-// inside one page render). Locally one client is reused, as before.
+// - On Cloudflare: one client per visitor request, so the queries of a page
+//   share a few connections instead of opening one per query. A connection
+//   cannot be shared between two requests on Cloudflare.
+// - On your computer (npm run dev / start): one shared client.
+
+const isCloudflare =
+  typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers'
+
+function connectionString() {
+  const url = process.env.DATABASE_URL
+  if (!url) throw new Error('DATABASE_URL is not set')
+  return url
+}
 
 function createClient() {
-  const connectionString = process.env.DATABASE_URL
-  if (!connectionString) {
-    throw new Error('DATABASE_URL is not set')
-  }
+  const adapter = new PrismaPg({
+    connectionString: connectionString(),
+    // Small pool per request on Cloudflare; normal pool on your computer.
+    max: isCloudflare ? 3 : 10,
+  })
   return new PrismaClient({
-    adapter: new PrismaPg({ connectionString, maxUses: 1 }),
+    adapter,
     // The database is far away (USA), so give multi-step saves like placing an
     // order more time than Prisma's default 5 seconds.
     transactionOptions: { maxWait: 15000, timeout: 30000 },
@@ -24,15 +34,19 @@ function createClient() {
   })
 }
 
-const isCloudflare =
-  typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers'
-
+const requestClients = new WeakMap<object, PrismaClient>()
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient | undefined }
 
-const getRequestClient = cache(createClient)
-
 function getClient(): PrismaClient {
-  if (isCloudflare) return getRequestClient()
+  if (isCloudflare) {
+    const { ctx } = getCloudflareContext()
+    let client = requestClients.get(ctx)
+    if (!client) {
+      client = createClient()
+      requestClients.set(ctx, client)
+    }
+    return client
+  }
   globalForPrisma.prisma ??= createClient()
   return globalForPrisma.prisma
 }
