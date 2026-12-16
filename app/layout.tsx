@@ -7,14 +7,39 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteHeaderClient } from '@/components/site-header-client'
 import { SiteFooter } from '@/components/site-footer'
 import { WhatsAppButton } from '@/components/whatsapp-button'
+import { SITE_DESCRIPTION, SITE_NAME, getSiteUrl, isIndexingAllowed } from '@/lib/site'
 
 // Pages show live stock and orders from the database, so render them on each visit.
 export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = {
-  title: 'National Garments | Kids\' Clothing for Girls (Baby Flora) & Boys',
-  description:
-    'Kids\' clothing in Pakistan: Baby Flora outfits for girls and kurta shalwar and waistcoat sets for boys. Prices in PKR.',
+export function generateMetadata(): Metadata {
+  const siteUrl = getSiteUrl()
+  const indexable = isIndexingAllowed()
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: "National Garments | Kids' Clothing for Girls (Baby Flora) & Boys",
+      template: '%s | National Garments',
+    },
+    description: SITE_DESCRIPTION,
+    alternates: { canonical: '/' },
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
+    openGraph: {
+      type: 'website',
+      siteName: SITE_NAME,
+      locale: 'en_PK',
+      url: siteUrl,
+      title: "National Garments | Kids' Clothing for Girls & Boys",
+      description: SITE_DESCRIPTION,
+      images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'National Garments kids clothing' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: "National Garments | Kids' Clothing for Girls & Boys",
+      description: SITE_DESCRIPTION,
+      images: ['/og-image.jpg'],
+    },
+  }
 }
 
 export default function RootLayout({

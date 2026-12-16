@@ -21,6 +21,10 @@
   // Put DATABASE_URL and AUTH_SECRET there as type "Secret".
   "keep_vars": true,
   "vars": {
-    "AUTH_TRUST_HOST": "true"
+    "AUTH_TRUST_HOST": "true",
+    // The shop's public address. Change to the real domain when it is ready.
+    "SITE_URL": "https://national-garments.sadsunsuf.workers.dev",
+    // "false" keeps the preview out of Google/Bing. Set "true" on the real domain.
+    "ALLOW_INDEXING": "false"
   }
 }

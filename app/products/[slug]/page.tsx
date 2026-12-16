@@ -1,10 +1,41 @@
 import { Suspense } from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getCatalogData, getProductBySlug } from '@/lib/catalog'
 import { parseImagesJson } from '@/lib/format'
 import { ProductDetailClient } from '@/components/product-detail-client'
 import { ProductCard } from '@/components/product-card'
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const product = await getProductBySlug(slug)
+  if (!product || !product.isActive) return { title: 'Product not found' }
+  const image = parseImagesJson(product.imagesJson)[0]
+  const description = `${product.title} by ${product.brand.name}. ${product.description}`.slice(0, 200)
+  return {
+    title: product.title,
+    description,
+    alternates: { canonical: `/products/${product.slug}` },
+    openGraph: {
+      type: 'website',
+      title: `${product.title} | National Garments`,
+      description,
+      url: `/products/${product.slug}`,
+      images: image ? [{ url: image, alt: product.title }] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${product.title} | National Garments`,
+      description,
+      images: image ? [image] : undefined,
+    },
+  }
+}
 
 async function ProductPageContent({
   params,
