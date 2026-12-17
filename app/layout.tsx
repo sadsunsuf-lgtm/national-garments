@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import { Jost, Marcellus } from 'next/font/google'
 import './globals.css'
 import { CartProvider } from '@/components/cart-provider'
 import { CartDrawer } from '@/components/cart-drawer'
@@ -8,6 +9,11 @@ import { SiteHeaderClient } from '@/components/site-header-client'
 import { SiteFooter } from '@/components/site-footer'
 import { WhatsAppButton } from '@/components/whatsapp-button'
 import { SITE_DESCRIPTION, SITE_NAME, getSiteUrl, isIndexingAllowed } from '@/lib/site'
+
+// Marcellus: carved, inscription-like capitals for headings (fits the festive wear).
+// Jost: clean geometric sans for everything else.
+const marcellus = Marcellus({ subsets: ['latin'], weight: '400', display: 'swap', variable: '--font-marcellus' })
+const jost = Jost({ subsets: ['latin'], display: 'swap', variable: '--font-jost' })
 
 // Pages show live stock and orders from the database, so render them on each visit.
 export const dynamic = 'force-dynamic'
@@ -48,8 +54,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-[#FAF8F5] text-stone-900">
+    <html lang="en" className={`${marcellus.variable} ${jost.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-ivory font-sans text-stone-900">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#0F4C3A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
