@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { Banknote, Check, Minus, Plus, ShieldCheck, ShoppingBag, Truck } from 'lucide-react'
 import { useCart } from './cart-provider'
 import { formatPkr } from '@/lib/format'
+import { compareAtFor } from '@/lib/compare-at'
 
 export interface ProductVariantDto {
   id: string
@@ -92,6 +93,7 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
   }
 
   const displayPricePkr = selectedVariant?.priceOverridePkr ?? product.pricePkr
+  const displayCompareAtPkr = compareAtFor(displayPricePkr, product)
   const isOutOfStock = !selectedVariant || selectedVariant.stock <= 0
 
   function handleSelectVariant(variant: ProductVariantDto) {
@@ -162,10 +164,15 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
           <span className="text-2xl font-extrabold text-stone-950">
             {formatPkr(displayPricePkr)}
           </span>
-          {product.compareAtPkr && product.compareAtPkr > displayPricePkr && (
-            <span className="text-base text-stone-500 line-through">
-              {formatPkr(product.compareAtPkr)}
-            </span>
+          {displayCompareAtPkr && (
+            <>
+              <span className="text-base text-stone-500 line-through">
+                {formatPkr(displayCompareAtPkr)}
+              </span>
+              <span className="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-bold text-white">
+                Save {formatPkr(displayCompareAtPkr - displayPricePkr)}
+              </span>
+            </>
           )}
           <span className="text-xs font-medium text-stone-600">
             (Inclusive of applicable taxes)

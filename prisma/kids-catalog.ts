@@ -50,8 +50,23 @@ export const GIRLS_SIZE_PRICES: Record<string, number> = {
   '28': 1600,
 }
 
-// Boys: one price for every size.
-export const BOYS_PRICE_PKR = 2000
+// Boys (from Sana, Dec 17): sizes 14 to 22 cost Rs 2,000; sizes 24 to 30 cost Rs 2,200.
+export const BOYS_SIZE_PRICES: Record<string, number> = {
+  '14': 2000,
+  '16': 2000,
+  '18': 2000,
+  '20': 2000,
+  '22': 2000,
+  '24': 2200,
+  '26': 2200,
+  '28': 2200,
+  '30': 2200,
+}
+
+// Crossed-out "was" price shown next to every price (from Sana, Dec 17):
+// Rs 1,400 was Rs 2,400; 1,600 was 2,600; 2,000 was 3,000; 2,200 was 3,200.
+// Set to 0 to stop showing crossed-out prices.
+export const SALE_DISCOUNT_PKR = 1000
 
 const sizeRange = (from: number, to: number) => {
   const out: string[] = []
@@ -294,7 +309,9 @@ export function buildKidsProduct(
   const sizes =
     entry.sizes ?? (section === 'girls' ? Object.keys(GIRLS_SIZE_PRICES) : sizeRange(14, 24))
   const priceFor = (size: string) =>
-    section === 'girls' ? (GIRLS_SIZE_PRICES[size] ?? GIRLS_SIZE_PRICES['28']) : BOYS_PRICE_PKR
+    section === 'girls'
+      ? (GIRLS_SIZE_PRICES[size] ?? GIRLS_SIZE_PRICES['28'])
+      : (BOYS_SIZE_PRICES[size] ?? BOYS_SIZE_PRICES['30'])
   const basePrice = Math.min(...sizes.map(priceFor))
 
   return {
@@ -310,7 +327,8 @@ export function buildKidsProduct(
     pieceCount: '',
     careInstructions: entry.care ?? '',
     pricePkr: basePrice,
-    compareAtPkr: null as number | null,
+    // Every size is Rs SALE_DISCOUNT_PKR off; lib/compare-at.ts works out each size's "was" price.
+    compareAtPkr: SALE_DISCOUNT_PKR > 0 ? basePrice + SALE_DISCOUNT_PKR : null,
     isFeatured: entry.isFeatured ?? false,
     isActive: !entry.hidden,
     isPlaceholder: false,

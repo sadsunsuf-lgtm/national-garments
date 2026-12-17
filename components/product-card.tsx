@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { formatPkr, parseImagesJson } from '@/lib/format'
+import { compareAtFor } from '@/lib/compare-at'
 
 export interface ProductCardData {
   id: string
@@ -48,6 +49,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   const prices = product.variants.map((v) => v.priceOverridePkr ?? product.pricePkr)
   const minPrice = prices.length ? Math.min(...prices) : product.pricePkr
   const maxPrice = prices.length ? Math.max(...prices) : product.pricePkr
+  const minCompareAt = compareAtFor(minPrice, product)
 
   return (
     <article className="group flex flex-col">
@@ -63,6 +65,11 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
           className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.03]"
         />
+        {minCompareAt && totalStock > 0 && (
+          <span className="absolute left-3 top-3 rounded-full bg-rose-600 px-2 py-0.5 text-[11px] font-bold text-white">
+            Sale
+          </span>
+        )}
         {totalStock === 0 && (
           <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-night px-2 py-0.5 text-[11px] font-bold text-white">
             Sold Out
@@ -78,9 +85,12 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         </Link>
         {sizes.length > 0 && <p className="text-xs text-stone-600">{sizeRangeLabel(sizes)}</p>}
         <p className="mt-auto pt-1 font-display text-lg text-emerald-brand">
-          {minPrice === maxPrice
-            ? formatPkr(minPrice)
-            : `${formatPkr(minPrice)} \u2013 ${formatPkr(maxPrice)}`}
+          {minCompareAt && (
+            <span className="mr-1.5 font-sans text-sm text-stone-500 line-through">
+              {formatPkr(minCompareAt)}
+            </span>
+          )}
+          {minPrice === maxPrice ? formatPkr(minPrice) : `From ${formatPkr(minPrice)}`}
         </p>
       </div>
     </article>

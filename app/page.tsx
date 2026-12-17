@@ -52,7 +52,7 @@ const COLLECTIONS = [
     name: 'National Garments',
     audience: 'For boys',
     blurb: 'Kurta shalwar and embroidered waistcoat sets for special occasions.',
-    price: 'Rs 2,000 every size',
+    price: 'Rs 2,000 to Rs 2,200',
     image: '/images/hero/boys-brown.jpg',
     imageAlt: 'Boy in a brown waistcoat and kurta shalwar set',
     imageWidth: 461,
@@ -133,7 +133,7 @@ function HeroBanner() {
             </div>
             <div>
               <dt className="text-sm text-[#B9B29F]">Boys</dt>
-              <dd className="mt-1 font-display text-xl text-white">Rs 2,000</dd>
+              <dd className="mt-1 font-display text-xl text-white">from Rs 2,000</dd>
             </div>
           </dl>
         </div>

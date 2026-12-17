@@ -25,7 +25,8 @@ export async function GET() {
 
 ## Prices
 - Girls (Baby Flora): sizes 18, 20 and 22 cost Rs 1,400; sizes 24, 26 and 28 cost Rs 1,600.
-- Boys (National Garments): Rs 2,000.
+- Boys (National Garments): sizes 14 to 22 cost Rs 2,000; sizes 24 to 30 cost Rs 2,200.
+- Every price is shown with a crossed-out regular price Rs 1,000 higher (sale).
 - Many designs come in several colours; each product page lists the colours and sizes.
 
 ## Ordering and payment
