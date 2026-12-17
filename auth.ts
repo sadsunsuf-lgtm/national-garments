@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import { clientIp, rateLimit, sweepRateLimits } from '@/lib/rate-limit'
+import { isAdminAccessHash, verifyAdminAccessPassword } from '@/lib/admin-key'
 
 const loginSchema = z.object({
   email: z.string().trim().email().toLowerCase(),
@@ -46,7 +47,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null
         }
 
-        const valid = await bcrypt.compare(parsed.data.password, user.passwordHash)
+        // Admin access passwords (from `npm run create-admin`) use a fast check;
+        // customer passwords use bcrypt.
+        const valid = isAdminAccessHash(user.passwordHash)
+          ? verifyAdminAccessPassword(parsed.data.password, user.passwordHash)
+          : await bcrypt.compare(parsed.data.password, user.passwordHash)
         if (!valid) {
           return null
         }
