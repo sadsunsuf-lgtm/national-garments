@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
-import { Jost, Marcellus } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { CartProvider } from '@/components/cart-provider'
 import { CartDrawer } from '@/components/cart-drawer'
@@ -12,8 +12,20 @@ import { SITE_DESCRIPTION, SITE_NAME, getSiteUrl, isIndexingAllowed } from '@/li
 
 // Marcellus: carved, inscription-like capitals for headings (fits the festive wear).
 // Jost: clean geometric sans for everything else.
-const marcellus = Marcellus({ subsets: ['latin'], weight: '400', display: 'swap', variable: '--font-marcellus' })
-const jost = Jost({ subsets: ['latin'], display: 'swap', variable: '--font-jost' })
+// Font files are in app/fonts (SIL Open Font License, from Fontsource), so the
+// build does not need to download anything from Google.
+const marcellus = localFont({
+  src: './fonts/marcellus-latin-400.woff2',
+  weight: '400',
+  display: 'swap',
+  variable: '--font-marcellus',
+})
+const jost = localFont({
+  src: './fonts/jost-latin-variable.woff2',
+  weight: '100 900',
+  display: 'swap',
+  variable: '--font-jost',
+})
 
 // Pages show live stock and orders from the database, so render them on each visit.
 export const dynamic = 'force-dynamic'
