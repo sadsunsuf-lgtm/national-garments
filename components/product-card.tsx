@@ -50,10 +50,10 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   const maxPrice = prices.length ? Math.max(...prices) : product.pricePkr
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white transition hover:border-stone-400 hover:shadow-md">
+    <article className="group flex flex-col">
       <Link
         href={`/products/${product.slug}`}
-        className="relative block aspect-[3/4] overflow-hidden bg-stone-50"
+        className="relative block aspect-[3/4] overflow-hidden rounded-2xl bg-white ring-1 ring-[#E9E2D2] transition group-hover:ring-gold"
       >
         <Image
           src={images[0]}
@@ -61,23 +61,23 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           width={360}
           height={480}
           sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-          className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02]"
+          className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.03]"
         />
         {totalStock === 0 && (
-          <span className="absolute left-2 top-2 rounded-full bg-stone-900 px-2 py-0.5 text-[11px] font-bold text-white">
+          <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-night px-2 py-0.5 text-[11px] font-bold text-white">
             Sold Out
           </span>
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col gap-1 p-3">
+      <div className="flex flex-1 flex-col gap-1 px-1 pt-4 text-center">
         <Link href={`/products/${product.slug}`}>
-          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-stone-950 group-hover:text-[#0F4C3A]">
+          <h3 className="line-clamp-2 text-[15px] font-medium leading-snug text-stone-950 group-hover:text-emerald-brand">
             {product.title}
           </h3>
         </Link>
         {sizes.length > 0 && <p className="text-xs text-stone-600">{sizeRangeLabel(sizes)}</p>}
-        <p className="mt-auto pt-1 text-sm font-bold text-stone-950">
+        <p className="mt-auto pt-1 font-display text-lg text-emerald-brand">
           {minPrice === maxPrice
             ? formatPkr(minPrice)
             : `${formatPkr(minPrice)} \u2013 ${formatPkr(maxPrice)}`}

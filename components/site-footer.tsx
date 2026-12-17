@@ -4,25 +4,25 @@ import { whatsappLink } from './whatsapp-button'
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-stone-200 bg-stone-950 text-stone-200">
+    <footer className="mt-auto border-t-4 border-gold bg-night text-[#DCD5C3]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo-mark.svg" alt="" width={40} height={40} className="h-10 w-10" />
-              <p className="font-serif text-xl font-bold text-white">National Garments</p>
+              <p className="font-display text-2xl text-white">National Garments</p>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-stone-300">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#B9B29F]">
               Kids&apos; clothing: Baby Flora for girls and National Garments for boys. Prices in Pakistani Rupees (PKR).
             </p>
           </div>
 
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-stone-400">
+            <h2 className="font-display text-lg text-gold">
               Shop
             </h2>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link href="/shop?category=girls" className="hover:text-white hover:underline">
                   Girls (Baby Flora)
@@ -42,10 +42,10 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-stone-400">
-              Customer Services
+            <h2 className="font-display text-lg text-gold">
+              Customer care
             </h2>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link href="/orders/track" className="hover:text-white hover:underline">
                   Track COD Order
@@ -62,6 +62,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/contact" className="hover:text-white hover:underline">
+                  Contact us
+                </Link>
+              </li>
+              <li>
                 <Link href="/account" className="hover:text-white hover:underline">
                   My Account &amp; Addresses
                 </Link>
@@ -70,10 +75,10 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-stone-400">
+            <h2 className="font-display text-lg text-gold">
               Contact
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-stone-300">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#DCD5C3]">
               <li>
                 Phone:{' '}
                 <a href={`tel:${STORE_INFO.phoneIntl}`} className="hover:text-white hover:underline">
@@ -104,7 +109,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-stone-800 pt-6 text-xs text-stone-400 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#9C9583] sm:flex-row sm:items-center">
           <p>© 2026 National Garments. Prices in Pakistani Rupees (PKR).</p>
           
         </div>

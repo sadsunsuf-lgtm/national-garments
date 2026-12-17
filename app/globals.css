@@ -1,35 +1,87 @@
 @import "tailwindcss";
 
+/*
+  National Garments palette, taken from the logo (emerald badge, gold flower).
+  night   #0B3328  deep emerald for the banner and footer
+  emerald #0F4C3A  brand colour for buttons and links
+  gold    #C8A250  hairlines, arch frames, the main banner button
+  ivory   #FBF8F1  page background
+  petal   #F6E4E0  Baby Flora (girls) tint
+  ink     #1F1B16  body text
+*/
 :root {
-  --background: #faf8f5;
-  --foreground: #1c1917;
+  --background: #fbf8f1;
+  --foreground: #1f1b16;
   --surface: #ffffff;
-  --surface-muted: #f3efe8;
+  --surface-muted: #f3efe6;
+  --brand-night: #0b3328;
   --brand-emerald: #0f4c3a;
   --brand-emerald-hover: #0b3a2c;
-  --brand-terracotta: #9a3412;
-  --border-subtle: #e7e2d8;
+  --brand-gold: #c8a250;
+  --brand-gold-soft: #e6d3a3;
+  --brand-petal: #f6e4e0;
+  --border-subtle: #e9e2d2;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  --color-night: var(--brand-night);
+  --color-emerald-brand: var(--brand-emerald);
+  --color-gold: var(--brand-gold);
+  --color-gold-soft: var(--brand-gold-soft);
+  --color-ivory: var(--background);
+  --color-petal: var(--brand-petal);
+  --font-sans: var(--font-jost), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-marcellus), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-marcellus), Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
+  /* Marcellus has one weight; never fake a bold version of it. */
+  font-synthesis-weight: none;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 
 /* WCAG AA accessible focus ring */
 :focus-visible {
   outline: 2px solid #0f4c3a;
   outline-offset: 2px;
+}
+
+/* Mughal arch: a tall frame with a fully rounded top. */
+.arch {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+}
+
+/* The banner's one entrance: the arches rise into place once, on load. */
+@keyframes arch-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.arch-rise {
+  animation: arch-rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .arch-rise {
+    animation: none;
+  }
 }
