@@ -8,6 +8,7 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteHeaderClient } from '@/components/site-header-client'
 import { SiteFooter } from '@/components/site-footer'
 import { WhatsAppButton } from '@/components/whatsapp-button'
+import { MotionRoot } from '@/components/motion-root'
 import { SITE_DESCRIPTION, SITE_NAME, getSiteUrl, isIndexingAllowed } from '@/lib/site'
 
 // Marcellus: carved, inscription-like capitals for headings (fits the festive wear).
@@ -84,6 +85,7 @@ export default function RootLayout({
           <SiteFooter />
           <CartDrawer />
           <WhatsAppButton />
+          <MotionRoot />
         </CartProvider>
       </body>
     </html>

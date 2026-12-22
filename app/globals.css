@@ -122,3 +122,56 @@ body {
     width: 100%;
   }
 }
+
+/* Lenis smooth scrolling (from the Lenis docs). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Huge faint outlined words behind some sections. */
+.outline-word {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(200, 162, 80, 0.28);
+}
+
+/* Banner: a slow beam of gold light and the scroll hint line. */
+@keyframes beam-sway {
+  0%, 100% { transform: rotate(18deg) translateX(0); opacity: 0.8; }
+  50% { transform: rotate(24deg) translateX(-60px); opacity: 1; }
+}
+.hero-beam {
+  animation: beam-sway 14s ease-in-out infinite;
+}
+@keyframes scroll-hint {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+.scroll-hint::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #c8a250;
+  animation: scroll-hint 2.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-beam,
+  .scroll-hint::after {
+    animation: none;
+  }
+}
+
+/* The search window's field is the only thing in focus there; the window's
+   gold underline already shows it, so skip the outer ring. */
+#site-search:focus-visible {
+  outline: none;
+}
