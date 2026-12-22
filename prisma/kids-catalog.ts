@@ -78,6 +78,7 @@ export interface KidsProductEntry {
   slug: string // unique, lowercase-with-dashes, e.g. 'flora-pink-frock'
   title: string
   image: string // e.g. '/images/kids/girls/pink-frock.jpg'
+  moreImages?: string[] // more pictures of the same outfit, shown in the product page gallery
   colorName: string // the colour shown in the picture
   colorHex?: string
   otherColors?: string[] // more colours from the client's colour chart (same sizes and prices)
@@ -276,6 +277,165 @@ export const BOYS_PRODUCTS: KidsProductEntry[] = [
     description: 'Maloki premium textured cotton. Design no. NG-EBT-24.',
     isFeatured: true,
   },
+  // Added Dec 22 from the client's second set of boys' pictures.
+  {
+    slug: 'boys-embroidered-collar-waistcoat-set',
+    // Colours are shown as swatches without names in the client's picture; the names here describe them.
+    title: 'Embroidered Collar Waistcoat Set',
+    image: '/images/kids/boys/boys-13.jpg',
+    moreImages: ['/images/kids/boys/boys-13-2.jpg'],
+    colorName: 'Dark Teal',
+    otherColors: ['Golden Brown', 'Blue', 'Charcoal', 'Brown'],
+    sizes: sizeRange(14, 30),
+    description: 'Waistcoat set with embroidered collar and pocket detail.',
+  },
+  {
+    slug: 'boys-floral-print-waistcoat-set',
+    fabric: 'Wash & wear',
+    title: 'Floral Print Waistcoat Set',
+    image: '/images/kids/boys/boys-14.jpg',
+    moreImages: ['/images/kids/boys/boys-14-2.jpg'],
+    colorName: 'White',
+    otherColors: ['Off-White'],
+    sizes: sizeRange(14, 30),
+    description: 'Floral print waistcoat with matching cuffs and a normal shalwar. Design no. 163.',
+  },
+  {
+    slug: 'boys-feather-embroidered-waistcoat-set',
+    title: 'Feather Embroidered Waistcoat Set',
+    image: '/images/kids/boys/boys-15.jpg',
+    moreImages: ['/images/kids/boys/boys-15-2.jpg', '/images/kids/boys/boys-15-3.jpg'],
+    colorName: 'White',
+    otherColors: ['Cream'],
+    sizes: sizeRange(14, 24),
+    description: 'Textured waistcoat with feather embroidery. Design no. NG-WM-101 (White), NG-CM-102 (Cream).',
+  },
+  {
+    slug: 'boys-embroidered-sherwani-set',
+    title: 'Embroidered Sherwani Set',
+    image: '/images/kids/boys/boys-16.jpg',
+    colorName: 'White',
+    otherColors: ['Cream'],
+    sizes: sizeRange(14, 24),
+    description: 'Embroidered open-front sherwani with matching kurta.',
+  },
+  {
+    slug: 'boys-black-sequin-waistcoat-set',
+    title: 'Black Sequin Waistcoat Set',
+    image: '/images/kids/boys/boys-17.jpg',
+    moreImages: ['/images/kids/boys/boys-17-2.jpg'],
+    colorName: 'Black',
+    sizes: sizeRange(14, 30),
+    description: 'Black waistcoat with sequin detail, kameez and trousers.',
+  },
+  {
+    slug: 'boys-royal-quilted-koti-set',
+    title: 'Royal Collection Quilted Koti Set',
+    image: '/images/kids/boys/boys-18.jpg',
+    moreImages: ['/images/kids/boys/boys-18-2.jpg', '/images/kids/boys/boys-18-3.jpg'],
+    colorName: 'Mauve-Grey',
+    otherColors: ['Silver-Grey', 'Soft Blue', 'Moss Green', 'Golden-Khaki'],
+    sizes: sizeRange(14, 30),
+    description: 'Quilted koti with embroidery, mandarin collar and designer buttons, with matching kurta and trousers. Design no. NGK-1430-A1.',
+  },
+  {
+    slug: 'boys-motif-embroidered-waistcoat-set',
+    title: 'Embroidered Motif Waistcoat Set',
+    image: '/images/kids/boys/boys-19.jpg',
+    moreImages: ['/images/kids/boys/boys-19-2.jpg'],
+    colorName: 'Cream',
+    otherColors: ['White'],
+    sizes: sizeRange(14, 24),
+    description: 'Textured waistcoat with an embroidered chest motif. Design no. NG-CM-001 (Cream), NG-WH-002 (White).',
+  },
+  {
+    slug: 'boys-heavy-embroidered-waistcoat-set',
+    title: 'Fully Embroidered Waistcoat Set',
+    image: '/images/kids/boys/boys-20.jpg',
+    moreImages: ['/images/kids/boys/boys-20-2.jpg'],
+    colorName: 'Cream',
+    otherColors: ['White'],
+    sizes: sizeRange(14, 24),
+    description: 'Waistcoat with embroidery all over the front. Design no. NG-24-CW01.',
+  },
+  {
+    slug: 'boys-geometric-border-sherwani-set',
+    title: 'Sherwani Set with Geometric Border',
+    image: '/images/kids/boys/boys-21.jpg',
+    moreImages: ['/images/kids/boys/boys-21-2.jpg'],
+    colorName: 'Cream',
+    otherColors: ['White'],
+    sizes: sizeRange(14, 24),
+    description: 'Embroidered open-front sherwani with a geometric border.',
+  },
+  {
+    slug: 'boys-scroll-embroidered-waistcoat-set',
+    title: 'Scroll Embroidered Waistcoat Set',
+    image: '/images/kids/boys/boys-22.jpg',
+    moreImages: ['/images/kids/boys/boys-22-2.jpg'],
+    colorName: 'Ivory',
+    otherColors: ['Pearl White'],
+    sizes: sizeRange(14, 24),
+    description: 'Waistcoat with scroll embroidery and a bordered hem. Design no. NG-24-CRM-01.',
+  },
+  {
+    slug: 'boys-tonal-embroidered-waistcoat-set',
+    // Colours are shown on the clothes rail without names; the names here describe them.
+    title: 'Tonal Embroidered Waistcoat Set',
+    image: '/images/kids/boys/boys-23.jpg',
+    moreImages: ['/images/kids/boys/boys-23-2.jpg'],
+    colorName: 'Dark Brown',
+    otherColors: ['Maroon', 'Green', 'Grey', 'Blue', 'Brown'],
+    sizes: sizeRange(14, 24),
+    description: 'Waistcoat with tonal front embroidery. Design no. NGK-2024-001.',
+  },
+  {
+    slug: 'boys-fancy-jamawar-black-koti',
+    fabric: 'Koti: fancy jamawar',
+    title: 'Fancy Jamawar Black Koti Set',
+    image: '/images/kids/boys/boys-24.jpg',
+    colorName: 'Black',
+    sizes: sizeRange(14, 24),
+    description: 'Fancy jamawar koti in black with embroidered front.',
+  },
+  {
+    slug: 'boys-fancy-panda-suit',
+    title: 'Fancy Panda Suit',
+    image: '/images/kids/boys/boys-25.jpg',
+    colorName: 'Black',
+    otherColors: ['White', 'Off White'],
+    sizes: sizeRange(14, 30),
+    description: 'Floral embroidered waistcoat with kameez and shalwar.',
+  },
+  {
+    slug: 'boys-mauve-sequin-sherwani',
+    // Hidden until the client gives the sizes: none of the pictures show them.
+    hidden: true,
+    title: 'Mauve Sequin Sherwani Set',
+    image: '/images/kids/boys/boys-26.jpg',
+    colorName: 'Mauve',
+    description: 'Patterned sherwani with sequin detail.',
+  },
+  {
+    slug: 'boys-sequin-waistcoat-set',
+    // Hidden until the client gives the sizes: none of the pictures show them.
+    hidden: true,
+    title: 'Sequin Waistcoat Set',
+    image: '/images/kids/boys/boys-27.jpg',
+    moreImages: ['/images/kids/boys/boys-27-2.jpg'],
+    colorName: 'Grey',
+    otherColors: ['Dusty Pink', 'Blue'],
+    description: 'Waistcoat and sleeves with sequin detail.',
+  },
+  {
+    slug: 'boys-black-diamond-sequin-sherwani',
+    // Hidden until the client gives the sizes: none of the pictures show them.
+    hidden: true,
+    title: 'Black Diamond Sequin Sherwani Set',
+    image: '/images/kids/boys/boys-28.jpg',
+    colorName: 'Black',
+    description: 'Open-front sherwani with a diamond pattern and sequin detail.',
+  },
 ]
 
 // Swatch colours for the product page buttons (display only, close to the chart).
@@ -290,6 +450,10 @@ const SWATCHES: Record<string, string> = {
   'steel grey': '#7A7F85', 'navy blue': '#1B2440', 'deep indigo': '#2B2F5C', 'slate grey': '#6A7380',
   'sandstone beige': '#D6C3A0', 'sky blue': '#9CC7E8', 'powder blue': '#B4D3EE', 'peach gold': '#E8C29C',
   'aubergine/dusty rose': '#5D3A4E', 'aqua green': '#9FD8CF',
+  white: '#FAFAF8', 'off-white': '#F6F0E0', 'off white': '#F6F0E0', cream: '#F1E6C8', ivory: '#F2E8CF',
+  'pearl white': '#F0EEEC', black: '#17171A', 'dark teal': '#2B4A4D', 'golden brown': '#9A7238', blue: '#33579B',
+  charcoal: '#3A393F', 'mauve-grey': '#83747A', 'soft blue': '#8AA6CF', 'moss green': '#6F8060',
+  'golden-khaki': '#A98B56', maroon: '#5B1A2B', green: '#1F4A36', 'dusty pink': '#B08A7C',
 }
 function colorHexFor(color: string) {
   return SWATCHES[color.toLowerCase()] ?? '#E7E5E4'
@@ -332,7 +496,7 @@ export function buildKidsProduct(
     isFeatured: entry.isFeatured ?? false,
     isActive: !entry.hidden,
     isPlaceholder: false,
-    images: [entry.image],
+    images: [entry.image, ...(entry.moreImages ?? [])],
     // One variant per colour and size. The pictured colour keeps the old SKU
     // (SLUG-SIZE); chart colours get SLUG-COLOUR-SIZE.
     variants: [entry.colorName, ...(entry.otherColors ?? [])].flatMap((color, index) =>
