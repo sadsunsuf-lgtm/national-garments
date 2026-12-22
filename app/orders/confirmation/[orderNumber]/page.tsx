@@ -12,7 +12,12 @@ import {
   PAYMENT_STATUS_META,
 } from '@/lib/format'
 
-function receiptHeading(order: { orderStatus: string; paymentStatus: string; paymentMethod: string }) {
+function receiptHeading(order: {
+  orderStatus: string
+  paymentStatus: string
+  paymentMethod: string
+  customerPhone: string
+}) {
   if (order.orderStatus === 'CANCELLED') {
     return { eyebrow: 'Order Cancelled', note: 'This order was cancelled. Contact us on WhatsApp if this is a mistake.' }
   }
@@ -23,7 +28,7 @@ function receiptHeading(order: { orderStatus: string; paymentStatus: string; pay
     return { eyebrow: 'Order Received · Awaiting Payment', note: 'Your order will be confirmed once we receive your bank transfer.' }
   }
   if (order.orderStatus === 'PENDING_CONFIRMATION') {
-    return { eyebrow: 'Order Received', note: 'We will call you to confirm your order.' }
+    return { eyebrow: 'Order Received', note: `We will message you on WhatsApp at ${order.customerPhone} to confirm your order. Please reply YES to that message.` }
   }
   return { eyebrow: 'Order Confirmed', note: '' }
 }

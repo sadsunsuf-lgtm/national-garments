@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { Check, Package, ShoppingBag, ShieldAlert } from 'lucide-react'
+import { Check, MessageCircle, Package, ShoppingBag, ShieldAlert } from 'lucide-react'
 import { formatPkr, ORDER_STATUS_META, PAYMENT_STATUS_META } from '@/lib/format'
 import { nextOrderStatusOptions } from '@/lib/order-status'
 
@@ -23,6 +23,7 @@ export interface AdminOrderRow {
   totalPkr: number
   createdAt: string
   itemSummary: string
+  confirmWhatsAppUrl: string | null
 }
 
 export interface AdminProductRow {
@@ -432,6 +433,24 @@ function OrderRowEditor({
             </p>
           )}
           <p className="text-xs text-stone-700">{order.itemSummary}</p>
+          {order.orderStatus === 'PENDING_CONFIRMATION' && order.confirmWhatsAppUrl && (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2">
+              <a
+                href={order.confirmWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-3.5 py-2 text-xs font-bold text-stone-950 hover:bg-[#1EBE5A]"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>Confirm on WhatsApp</span>
+              </a>
+              <span className="text-xs text-stone-600">
+                {order.paymentMethod === 'BANK_TRANSFER' && order.paymentStatus !== 'PAID'
+                  ? 'When the customer replies YES and the money has arrived, set payment to Paid and the order to Confirmed, then press Update.'
+                  : 'When the customer replies YES, set the order to Confirmed and press Update.'}
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-wrap items-end gap-2">
