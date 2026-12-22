@@ -147,8 +147,14 @@ function Collections() {
   )
 }
 
+const PER_SECTION = 4
+
 async function FeaturedOutfits() {
-  const { products } = await getCatalogData({ featuredOnly: true })
+  // Four outfits from each section: featured ones first, then the newest.
+  const { products: all } = await getCatalogData()
+  const products = ['girls', 'boys'].flatMap((slug) =>
+    all.filter((p) => p.category.slug === slug).slice(0, PER_SECTION)
+  )
   if (products.length === 0) return null
 
   return (
