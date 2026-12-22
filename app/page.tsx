@@ -4,32 +4,51 @@ import Link from 'next/link'
 import { Banknote, Landmark, MessageCircle } from 'lucide-react'
 import { getCatalogData } from '@/lib/catalog'
 import { ProductCard } from '@/components/product-card'
+import { HomeHeroSlider, type HeroSlide } from '@/components/home-hero-slider'
+import { SizeFinder } from '@/components/size-finder'
+import { ProductCarousel } from '@/components/product-carousel'
 import { STORE_INFO, isBankTransferReady } from '@/lib/store-info'
 import { whatsappLink } from '@/components/whatsapp-button'
 
 // Banner photos are cropped from the client's own product pictures
 // (public/images/kids/...), with the catalogue text removed.
-const ARCHES = [
+const SLIDES: HeroSlide[] = [
   {
-    src: '/images/hero/boys-purple.jpg',
-    alt: 'Boy in a purple embroidered waistcoat with shalwar kameez',
-    href: '/shop?category=boys',
-    width: 413,
-    height: 948,
+    kicker: 'National Garments & Baby Flora',
+    title: 'Dressed up for every family occasion',
+    text: 'Embroidered waistcoat sets for boys and the Baby Flora collection for girls. Cash on delivery across Pakistan.',
+    cta: { label: 'Shop the collection', href: '/shop' },
+    image: {
+      src: '/images/hero/boys-navy.jpg',
+      alt: 'Boy in a navy kurta with an embroidered waistcoat, standing in a garden archway',
+      width: 465,
+      height: 1034,
+    },
   },
   {
-    src: '/images/hero/girls-pink.jpg',
-    alt: 'Girl in a pink Baby Flora frock with white trousers',
-    href: '/shop?category=girls',
-    width: 480,
-    height: 998,
+    kicker: 'Baby Flora, for girls',
+    title: 'Frocks and sets as sweet as they are',
+    text: 'Bows, florals and soft denim in sizes 18 to 28, from Rs 1,400.',
+    cta: { label: 'Shop Baby Flora', href: '/shop?category=girls' },
+    image: {
+      src: '/images/hero/girls-shop.jpg',
+      alt: 'Little girl in a Baby Flora grey floral frock with a bunny bag',
+      width: 720,
+      height: 963,
+      position: 'object-[50%_20%]',
+    },
   },
   {
-    src: '/images/hero/boys-navy.jpg',
-    alt: 'Boy in a navy kurta with an embroidered waistcoat',
-    href: '/shop?category=boys',
-    width: 465,
-    height: 1016,
+    kicker: 'National Garments, for boys',
+    title: 'Little gentlemen in kurta and waistcoat',
+    text: 'Kurta shalwar and embroidered waistcoat sets in sizes 14 to 30, from Rs 2,000.',
+    cta: { label: 'Shop boys', href: '/shop?category=boys' },
+    image: {
+      src: '/images/hero/boys-lightblue.jpg',
+      alt: 'Boy in a light blue kurta and embroidered waistcoat set',
+      width: 479,
+      height: 1108,
+    },
   },
 ]
 
@@ -40,11 +59,10 @@ const COLLECTIONS = [
     audience: 'For girls',
     blurb: 'Frocks, denim sets and winter outfits in sizes 18 to 28.',
     price: 'Rs 1,400 to Rs 1,600',
-    image: '/images/hero/girls-denim.jpg',
-    imageAlt: 'Girl in a Baby Flora denim peplum set with a lace bow',
-    imageWidth: 474,
-    imageHeight: 753,
-    tone: 'bg-petal',
+    image: '/images/hero/girls-pink.jpg',
+    imageAlt: 'Girl in a pink Baby Flora frock with white trousers',
+    imageWidth: 480,
+    imageHeight: 998,
     cta: 'Shop girls',
   },
   {
@@ -57,164 +75,104 @@ const COLLECTIONS = [
     imageAlt: 'Boy in a brown waistcoat and kurta shalwar set',
     imageWidth: 461,
     imageHeight: 992,
-    tone: 'bg-[#E4ECE6]',
     cta: 'Shop boys',
   },
 ]
 
-async function SectionProducts({ category, title, linkText }: { category: string; title: string; linkText: string }) {
-  const { products } = await getCatalogData({ category, featuredOnly: true })
-  if (products.length === 0) return null
-
+function PromiseStrip() {
+  const items = [
+    'Cash on delivery across Pakistan',
+    'Free shipping on orders over Rs 5,000',
+    `Help on WhatsApp ${STORE_INFO.phone}`,
+    ...(isBankTransferReady() ? [`Bank transfer to ${STORE_INFO.bank.bankName}`] : []),
+    'Baby Flora for girls, sizes 18 to 28',
+    'Boys sizes 14 to 30',
+  ]
+  // The list is drawn twice so the strip can loop without a gap.
+  const loop = [...items, ...items]
   return (
-    <section aria-labelledby={`${category}-heading`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-gold/40 pb-4">
-        <h2 id={`${category}-heading`} className="font-display text-3xl text-stone-950 sm:text-4xl">
-          {title}
-        </h2>
-        <Link
-          href={`/shop?category=${category}`}
-          className="text-sm font-medium text-emerald-brand underline decoration-gold decoration-2 underline-offset-[6px] hover:decoration-emerald-brand"
-        >
-          {linkText}
-        </Link>
-      </div>
-
-      <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
-        {products.slice(0, 4).map((product) => (
-          <ProductCard key={product.id} product={product} />
+    <div className="marquee overflow-hidden bg-gold py-3.5 text-night">
+      <p className="sr-only">{items.join('. ')}</p>
+      <div aria-hidden="true" className="marquee-track flex w-max items-center">
+        {loop.map((item, i) => (
+          <span key={i} className="flex items-center whitespace-nowrap font-display text-lg">
+            <span className="px-7">{item}</span>
+            <span className="inline-block h-1.5 w-1.5 rotate-45 bg-night" />
+          </span>
         ))}
       </div>
-    </section>
-  )
-}
-
-function HeroBanner() {
-  return (
-    <section className="relative overflow-hidden bg-night text-[#F4EEDF]">
-      {/* Soft gold glow behind the arches */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-1/2 h-[46rem] w-[46rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(200,162,80,0.22),transparent_62%)]"
-      />
-
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-12 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-20">
-        <div className="lg:col-span-5">
-          <p className="font-display text-lg text-gold">National Garments &amp; Baby Flora</p>
-
-          <h1 className="mt-4 font-display text-[2.6rem] leading-[1.08] text-white sm:text-6xl lg:text-[4.1rem]">
-            Dressed up for every family occasion
-          </h1>
-
-          <p className="mt-6 max-w-md text-base leading-relaxed text-[#D9D3C3] sm:text-lg">
-            Embroidered waistcoat and shalwar kameez sets for boys, and the Baby Flora collection for girls.
-            Cash on delivery across Pakistan.
-          </p>
-
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Link
-              href="/shop"
-              className="inline-flex items-center justify-center rounded-full bg-gold px-8 py-3.5 text-[15px] font-semibold text-night shadow-[0_10px_30px_-10px_rgba(200,162,80,0.7)] transition hover:bg-[#D6B266] focus-visible:outline-gold"
-            >
-              Shop the collection
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-[#F4EEDF]/50 px-8 py-3.5 text-[15px] font-semibold text-white transition hover:border-gold hover:text-gold focus-visible:outline-gold"
-            >
-              Contact us
-            </Link>
-          </div>
-
-          <dl className="mt-10 grid max-w-sm grid-cols-2 gap-6 border-t border-[#F4EEDF]/15 pt-6">
-            <div>
-              <dt className="text-sm text-[#B9B29F]">Girls, Baby Flora</dt>
-              <dd className="mt-1 font-display text-xl text-white">from Rs 1,400</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-[#B9B29F]">Boys</dt>
-              <dd className="mt-1 font-display text-xl text-white">from Rs 2,000</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div className="lg:col-span-7">
-          <div className="mx-auto flex max-w-2xl items-end justify-center gap-3 sm:gap-5">
-            {ARCHES.map((arch, i) => {
-              const isCenter = i === 1
-              return (
-                <Link
-                  key={arch.src}
-                  href={arch.href}
-                  aria-label={arch.alt}
-                  className={`arch-rise group relative block ${isCenter ? 'w-[38%]' : 'w-[29%]'}`}
-                  style={{ animationDelay: `${150 + (isCenter ? 0 : i === 0 ? 180 : 320)}ms` }}
-                >
-                  {/* Gold outline that sits just outside the photo */}
-                  <span
-                    aria-hidden="true"
-                    className="arch absolute -inset-2 border border-gold/70 transition group-hover:-inset-3 sm:-inset-2.5"
-                  />
-                  <span className={`arch relative block overflow-hidden bg-[#123F33] ${isCenter ? 'aspect-[3/5.2]' : 'aspect-[3/4.6]'}`}>
-                    <Image
-                      src={arch.src}
-                      alt=""
-                      width={arch.width}
-                      height={arch.height}
-                      priority={isCenter}
-                      sizes="(min-width: 1024px) 260px, 36vw"
-                      className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"
-                    />
-                  </span>
-                </Link>
-              )
-            })}
-          </div>
-        </div>
-      </div>
-
-      <div aria-hidden="true" className="h-1.5 bg-[linear-gradient(90deg,transparent,#C8A250_20%,#E6D3A3_50%,#C8A250_80%,transparent)]" />
-    </section>
+    </div>
   )
 }
 
 function Collections() {
   return (
-    <section aria-labelledby="collections-heading" className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
-      <h2 id="collections-heading" className="sr-only">
-        Collections
+    <section aria-labelledby="collections-heading" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
+      <h2 id="collections-heading" className="font-display text-3xl text-stone-950 sm:text-4xl">
+        Shop by collection
       </h2>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
         {COLLECTIONS.map((c) => (
           <Link
             key={c.slug}
             href={`/shop?category=${c.slug}`}
-            className={`group grid grid-cols-[1fr_auto] items-end gap-4 overflow-hidden rounded-[28px] ${c.tone} p-6 transition hover:shadow-[0_24px_50px_-30px_rgba(11,51,40,0.55)] sm:p-8`}
+            className="group relative isolate flex min-h-[460px] flex-col justify-end overflow-hidden rounded-[28px] bg-night p-7 text-white sm:min-h-[560px] sm:p-9"
           >
-            <div className="pb-2">
-              <p className="text-sm text-stone-600">{c.audience}</p>
-              <p className="mt-1 font-display text-3xl text-stone-950 sm:text-[2.1rem]">{c.name}</p>
-              <p className="mt-3 max-w-[16rem] text-[15px] leading-relaxed text-stone-700">{c.blurb}</p>
-              <p className="mt-3 text-sm font-semibold text-emerald-brand">{c.price}</p>
-              <span className="mt-6 inline-flex rounded-full bg-night px-5 py-2.5 text-sm font-semibold text-white transition group-hover:bg-emerald-brand">
+            <Image
+              src={c.image}
+              alt={c.imageAlt}
+              width={c.imageWidth}
+              height={c.imageHeight}
+              sizes="(min-width: 768px) 600px, 100vw"
+              className="absolute inset-0 -z-10 h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(8,36,28,0.95)_0%,rgba(8,36,28,0.55)_38%,transparent_65%)]"
+            />
+            <span aria-hidden="true" className="absolute inset-3 -z-10 rounded-[22px] border border-gold/0 transition group-hover:border-gold/60" />
+            <p className="text-sm text-gold-soft">{c.audience}</p>
+            <p className="mt-1 font-display text-4xl sm:text-5xl">{c.name}</p>
+            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-[#E4DECF]">{c.blurb}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <span className="inline-flex rounded-full bg-gold px-6 py-3 text-sm font-semibold text-night transition group-hover:bg-[#D6B266]">
                 {c.cta}
               </span>
-            </div>
-            <div className="relative w-32 sm:w-44">
-              <span aria-hidden="true" className="arch absolute -inset-1.5 border border-gold/70" />
-              <span className="arch relative block aspect-[3/4.4] overflow-hidden">
-                <Image
-                  src={c.image}
-                  alt={c.imageAlt}
-                  width={c.imageWidth}
-                  height={c.imageHeight}
-                  sizes="176px"
-                  className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"
-                />
-              </span>
+              <span className="text-sm font-medium text-white">{c.price}</span>
             </div>
           </Link>
         ))}
+      </div>
+    </section>
+  )
+}
+
+async function FeaturedOutfits() {
+  const { products } = await getCatalogData({ featuredOnly: true })
+  if (products.length === 0) return null
+
+  return (
+    <section aria-labelledby="featured-heading" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="featured-heading" className="font-display text-3xl text-stone-950 sm:text-4xl">
+          Loved by our customers
+        </h2>
+        <Link
+          href="/shop"
+          className="text-sm font-medium text-emerald-brand underline decoration-gold decoration-2 underline-offset-[6px] hover:decoration-emerald-brand"
+        >
+          See every outfit
+        </Link>
+      </div>
+
+      <div className="mt-8">
+        <ProductCarousel label="Featured outfits">
+          {products.map((product) => (
+            <div key={product.id} className="w-[62%] shrink-0 snap-start sm:w-[30%] lg:w-[23%]">
+              <ProductCard product={product} />
+            </div>
+          ))}
+        </ProductCarousel>
       </div>
     </section>
   )
@@ -246,7 +204,7 @@ function HowToOrder() {
   ]
 
   return (
-    <section aria-labelledby="ordering-heading" className="mt-8 bg-[#F3EEE2]">
+    <section aria-labelledby="ordering-heading" className="bg-[#F3EEE2]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <h2 id="ordering-heading" className="font-display text-3xl text-stone-950">
           Ordering made simple
@@ -280,18 +238,27 @@ function HowToOrder() {
 export default function HomePage() {
   return (
     <div>
-      <HeroBanner />
+      <HomeHeroSlider slides={SLIDES} />
+
+      {/* The size finder overlaps the bottom of the banner */}
+      <div className="relative z-10 mx-auto -mt-20 max-w-7xl px-4 sm:-mt-24 sm:px-6 lg:px-8">
+        <SizeFinder />
+      </div>
+
+      <div className="mt-14">
+        <PromiseStrip />
+      </div>
+
       <Collections />
 
       <Suspense
         fallback={
           <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-stone-600 sm:px-6 lg:px-8">
-            Loading collections...
+            Loading outfits...
           </div>
         }
       >
-        <SectionProducts category="girls" title="Baby Flora for girls" linkText="See all girls' outfits" />
-        <SectionProducts category="boys" title="Boys' kurta and waistcoat sets" linkText="See all boys' outfits" />
+        <FeaturedOutfits />
       </Suspense>
 
       <HowToOrder />
