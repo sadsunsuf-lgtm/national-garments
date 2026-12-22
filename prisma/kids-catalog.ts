@@ -115,6 +115,7 @@ export const GIRLS_PRODUCTS: KidsProductEntry[] = [
     fabric: 'Cotton-blend knit with faux fur',
     title: 'Faux Fur Waistcoat Frock',
     image: '/images/kids/girls/baby-flora-03.jpg',
+    moreImages: ['/images/kids/girls/baby-flora-03-2.jpg', '/images/kids/girls/baby-flora-03-3.jpg', '/images/kids/girls/baby-flora-03-4.jpg'],
     colorName: 'Mocha',
     otherColors: ['Lavender', 'Beige'],
     description: 'Soft-touch cotton-blend frock with faux fur waistcoat. Design no. BF-601 to BF-603.',
@@ -125,6 +126,7 @@ export const GIRLS_PRODUCTS: KidsProductEntry[] = [
     fabric: 'Faux fur and soft satin',
     title: 'Winter Faux Fur Suit',
     image: '/images/kids/girls/baby-flora-04.jpg',
+    moreImages: ['/images/kids/girls/baby-flora-04-2.jpg'],
     colorName: 'Peach Pink',
     otherColors: ['Mint'],
     description: 'Cosy winter suit with faux fur. Design no. BF-W001 (Mint), BF-W002 (Peach Pink).',
@@ -132,9 +134,11 @@ export const GIRLS_PRODUCTS: KidsProductEntry[] = [
   },
   {
     slug: 'flora-pink-floral-frock-bunny-bag',
-    title: 'Pink Floral Frock with Bunny Bag',
+    title: 'Floral Frock with Bunny Bag',
     image: '/images/kids/girls/baby-flora-05.jpg',
+    moreImages: ['/images/kids/girls/baby-flora-08.jpg', '/images/kids/girls/baby-flora-05-2.jpg', '/images/kids/girls/baby-flora-05-3.jpg', '/images/kids/girls/baby-flora-05-4.jpg'],
     colorName: 'Pink',
+    otherColors: ['Grey', 'Mint Green'],
     sizes: ['18', '20', '24'],
   },
   {
@@ -150,14 +154,28 @@ export const GIRLS_PRODUCTS: KidsProductEntry[] = [
     slug: 'flora-striped-tutu-frock',
     title: 'Striped Tutu Frock with Bag',
     image: '/images/kids/girls/baby-flora-07.jpg',
-    colorName: 'Multi Stripe',
+    moreImages: ['/images/kids/girls/baby-flora-07-2.jpg', '/images/kids/girls/baby-flora-07-3.jpg', '/images/kids/girls/baby-flora-07-4.jpg', '/images/kids/girls/baby-flora-07-5.jpg'],
+    colorName: 'Yellow Stripe',
+    otherColors: ['Peach Stripe', 'Blue Stripe', 'Brown Stripe'],
     sizes: ['18', '20', '22'],
   },
   {
     slug: 'flora-grey-floral-peplum-frock',
+    // Hidden: the same outfit as flora-pink-floral-frock-bunny-bag, which now has all its colours.
+    hidden: true,
     title: 'Grey Floral Peplum Frock with Bag',
     image: '/images/kids/girls/baby-flora-08.jpg',
     colorName: 'Grey Floral',
+  },
+  {
+    // Added Dec 22. No size in the pictures: usual girls' sizes (Sana: same for every product).
+    slug: 'flora-teddy-charm-frock',
+    title: 'White Top Frock with Teddy Charm',
+    image: '/images/kids/girls/baby-flora-09.jpg',
+    moreImages: ['/images/kids/girls/baby-flora-09-2.jpg', '/images/kids/girls/baby-flora-09-3.jpg'],
+    colorName: 'Grey',
+    otherColors: ['Dark Plum', 'Green'],
+    description: 'Frock with a textured white top, puff sleeves, flower brooch, tassel belt and teddy charm.',
   },
 ]
 
@@ -452,7 +470,8 @@ const SWATCHES: Record<string, string> = {
   white: '#FAFAF8', 'off-white': '#F6F0E0', 'off white': '#F6F0E0', cream: '#F1E6C8', ivory: '#F2E8CF',
   'pearl white': '#F0EEEC', black: '#17171A', 'dark teal': '#2B4A4D', 'golden brown': '#9A7238', blue: '#33579B',
   charcoal: '#3A393F', 'mauve-grey': '#83747A', 'soft blue': '#8AA6CF', 'moss green': '#6F8060',
-  'golden-khaki': '#A98B56', maroon: '#5B1A2B', green: '#1F4A36', 'dusty pink': '#B08A7C',
+  'golden-khaki': '#A98B56', maroon: '#5B1A2B', pink: '#E58FA0', 'mint green': '#A9CDB0', 'yellow stripe': '#EBCB6B',
+  'peach stripe': '#F5AE98', 'blue stripe': '#A3D3EA', 'brown stripe': '#A98A80', green: '#1F4A36', 'dusty pink': '#B08A7C',
 }
 function colorHexFor(color: string) {
   return SWATCHES[color.toLowerCase()] ?? '#E7E5E4'
