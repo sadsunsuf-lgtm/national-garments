@@ -275,7 +275,6 @@ export const BOYS_PRODUCTS: KidsProductEntry[] = [
     sizes: sizeRange(14, 24),
     otherColors: ['Powder Blue', 'Peach Gold', 'Aubergine/Dusty Rose', 'Aqua Green'],
     description: 'Maloki premium textured cotton. Design no. NG-EBT-24.',
-    isFeatured: true,
   },
   // Added Dec 22 from the client's second set of boys' pictures.
   {
