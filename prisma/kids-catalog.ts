@@ -275,7 +275,6 @@ export const BOYS_PRODUCTS: KidsProductEntry[] = [
     sizes: sizeRange(14, 24),
     otherColors: ['Powder Blue', 'Peach Gold', 'Aubergine/Dusty Rose', 'Aqua Green'],
     description: 'Maloki premium textured cotton. Design no. NG-EBT-24.',
-    isFeatured: true,
   },
   // Added Dec 22 from the client's second set of boys' pictures.
   {
@@ -409,31 +408,31 @@ export const BOYS_PRODUCTS: KidsProductEntry[] = [
   },
   {
     slug: 'boys-mauve-sequin-sherwani',
-    // Hidden until the client gives the sizes: none of the pictures show them.
-    hidden: true,
+    // No size in the pictures; Sana confirmed the sizes on Dec 22.
     title: 'Mauve Sequin Sherwani Set',
     image: '/images/kids/boys/boys-26.jpg',
     colorName: 'Mauve',
+    sizes: sizeRange(14, 24),
     description: 'Patterned sherwani with sequin detail.',
   },
   {
     slug: 'boys-sequin-waistcoat-set',
-    // Hidden until the client gives the sizes: none of the pictures show them.
-    hidden: true,
+    // No size in the pictures; Sana confirmed the sizes on Dec 22.
     title: 'Sequin Waistcoat Set',
     image: '/images/kids/boys/boys-27.jpg',
     moreImages: ['/images/kids/boys/boys-27-2.jpg'],
     colorName: 'Grey',
     otherColors: ['Dusty Pink', 'Blue'],
+    sizes: sizeRange(14, 24),
     description: 'Waistcoat and sleeves with sequin detail.',
   },
   {
     slug: 'boys-black-diamond-sequin-sherwani',
-    // Hidden until the client gives the sizes: none of the pictures show them.
-    hidden: true,
+    // No size in the pictures; Sana confirmed the sizes on Dec 22.
     title: 'Black Diamond Sequin Sherwani Set',
     image: '/images/kids/boys/boys-28.jpg',
     colorName: 'Black',
+    sizes: sizeRange(14, 24),
     description: 'Open-front sherwani with a diamond pattern and sequin detail.',
   },
 ]
