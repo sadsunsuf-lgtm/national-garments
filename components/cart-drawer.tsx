@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react'
 import { useCart } from './cart-provider'
+import { useScrollLock } from './motion-root'
 import { formatPkr } from '@/lib/format'
 
 const FREE_SHIPPING_PKR = 5000
@@ -12,6 +13,7 @@ const FREE_SHIPPING_PKR = 5000
 export function CartDrawer() {
   const { items, isDrawerOpen, closeDrawer, updateQuantity, removeItem, previewSubtotalPkr, totalItems } =
     useCart()
+  useScrollLock(isDrawerOpen)
 
   useEffect(() => {
     if (!isDrawerOpen) return
@@ -39,7 +41,7 @@ export function CartDrawer() {
         onClick={closeDrawer}
         aria-hidden="true"
       />
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FAF8F5] shadow-2xl border-l border-stone-200">
+      <aside data-lenis-prevent className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FAF8F5] shadow-2xl border-l border-stone-200">
         <div className="flex items-center justify-between border-b border-stone-200 bg-white px-5 py-4">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-5 w-5 text-[#0F4C3A]" aria-hidden="true" />
@@ -76,7 +78,7 @@ export function CartDrawer() {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div data-lenis-prevent className="flex-1 overflow-y-auto px-5 py-4">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center py-12 text-center">
               <div className="rounded-full bg-stone-200 p-4 text-stone-700">

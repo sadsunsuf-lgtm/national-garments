@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -19,8 +19,9 @@ function pad(n: number) {
   return String(n).padStart(2, '0')
 }
 
-export function HomeHeroSlider({ slides }: { slides: HeroSlide[] }) {
+export function HomeHeroSlider({ slides, facts = [] }: { slides: HeroSlide[]; facts?: string[] }) {
   const [index, setIndex] = useState(0)
+  const touchX = useRef<number | null>(null)
   const [paused, setPaused] = useState(false)
   const count = slides.length
 
@@ -42,7 +43,24 @@ export function HomeHeroSlider({ slides }: { slides: HeroSlide[] }) {
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') go(index + 1)
+        if (e.key === 'ArrowLeft') go(index - 1)
+      }}
+      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        if (touchX.current === null) return
+        const dx = e.changedTouches[0].clientX - touchX.current
+        touchX.current = null
+        if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1))
+      }}
     >
+      {/* Soft depth: a faint grid and a slow beam of gold light */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#C8A250_1px,transparent_1px),linear-gradient(90deg,#C8A250_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_70%_45%,black,transparent_70%)]"
+      />
+      <div aria-hidden="true" className="hero-beam pointer-events-none absolute -top-1/3 right-[18%] h-[160%] w-40 rotate-[18deg] bg-[linear-gradient(to_bottom,rgba(230,211,163,0.16),transparent_70%)] blur-2xl" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-48 top-1/2 h-[52rem] w-[52rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(200,162,80,0.2),transparent_62%)]"
@@ -67,11 +85,11 @@ export function HomeHeroSlider({ slides }: { slides: HeroSlide[] }) {
                 <p className="font-display text-lg text-gold">{slide.kicker}</p>
                 {i === 0 ? (
                   <h1 className="mt-4 font-display text-[2.5rem] leading-[1.06] text-white sm:text-6xl lg:text-[4.4rem]">
-                    {slide.title}
+                    <RisingWords text={slide.title} active={active} />
                   </h1>
                 ) : (
                   <p className="mt-4 font-display text-[2.5rem] leading-[1.06] text-white sm:text-6xl lg:text-[4.4rem]">
-                    {slide.title}
+                    <RisingWords text={slide.title} active={active} />
                   </p>
                 )}
                 <p className="mt-6 max-w-md text-base leading-relaxed text-[#D9D3C3] sm:text-lg">{slide.text}</p>
@@ -133,6 +151,34 @@ export function HomeHeroSlider({ slides }: { slides: HeroSlide[] }) {
               ))}
             </div>
           </div>
+          {/* Thumbnails */}
+          <div className="mt-6 flex gap-3">
+            {slides.map((slide, i) => (
+              <button
+                key={slide.image.src}
+                type="button"
+                onClick={() => go(i)}
+                aria-label={`Show slide ${i + 1}: ${slide.title}`}
+                aria-current={i === index ? 'true' : undefined}
+                className={`arch relative h-16 w-12 overflow-hidden ring-1 transition sm:h-20 sm:w-16 ${
+                  i === index ? 'ring-2 ring-gold' : 'opacity-60 ring-[#F4EEDF]/30 hover:opacity-100'
+                }`}
+              >
+                <Image src={slide.image.src} alt="" fill sizes="64px" className={`object-cover ${slide.image.position ?? 'object-top'}`} />
+              </button>
+            ))}
+          </div>
+
+          {facts.length > 0 && (
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#F4EEDF]/15 pt-5 text-sm text-[#D9D3C3]">
+              {facts.map((f) => (
+                <li key={f} className="flex items-center gap-2">
+                  <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rotate-45 bg-gold" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         {/* Photo in a Mughal arch, cross-fading between slides */}
@@ -159,6 +205,38 @@ export function HomeHeroSlider({ slides }: { slides: HeroSlide[] }) {
           </div>
         </div>
       </div>
+
+      <a
+        href="#size-finder"
+        className="absolute bottom-32 right-6 hidden flex-col items-center gap-3 text-xs tracking-[0.2em] text-[#B9B29F] hover:text-gold xl:flex"
+      >
+        <span className="[writing-mode:vertical-rl]">Scroll</span>
+        <span aria-hidden="true" className="scroll-hint relative h-14 w-px overflow-hidden bg-[#F4EEDF]/20" />
+      </a>
     </section>
+  )
+}
+
+// Words of the active slide rise one after another from behind a line.
+function RisingWords({ text, active }: { text: string; active: boolean }) {
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {text.split(' ').map((word, i) => (
+          <span key={i} className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-top">
+            <span
+              className={`inline-block transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+                active ? 'translate-y-0' : 'translate-y-[110%]'
+              }`}
+              style={{ transitionDelay: active ? `${120 + i * 70}ms` : '0ms' }}
+            >
+              {word}
+            </span>
+            {'\u00a0'}
+          </span>
+        ))}
+      </span>
+    </>
   )
 }

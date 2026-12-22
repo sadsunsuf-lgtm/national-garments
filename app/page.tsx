@@ -1,14 +1,23 @@
 import { Suspense } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Banknote, Landmark, MessageCircle } from 'lucide-react'
+import { MessageCircle, Plus } from 'lucide-react'
 import { getCatalogData } from '@/lib/catalog'
 import { ProductCard } from '@/components/product-card'
 import { HomeHeroSlider, type HeroSlide } from '@/components/home-hero-slider'
 import { SizeFinder } from '@/components/size-finder'
 import { ProductCarousel } from '@/components/product-carousel'
+import { SectionHeading } from '@/components/section-heading'
+import { PromiseStrip } from '@/components/home/promise-strip'
+import { CollectionSplit, type SplitSide } from '@/components/home/collection-split'
+import { OutfitShowcase, type ShowcaseItem } from '@/components/home/outfit-showcase'
+import { PhotoWall, type WallPhoto } from '@/components/home/photo-wall'
 import { STORE_INFO, isBankTransferReady } from '@/lib/store-info'
 import { whatsappLink } from '@/components/whatsapp-button'
+import { RevealScope } from '@/components/motion-root'
+import { formatPkr, parseImagesJson } from '@/lib/format'
+import { compareAtFor } from '@/lib/compare-at'
+import { IMAGE_SIZES } from '@/lib/image-sizes'
 
 // Banner photos are cropped from the client's own product pictures
 // (public/images/kids/...), with the catalogue text removed.
@@ -52,35 +61,29 @@ const SLIDES: HeroSlide[] = [
   },
 ]
 
-const COLLECTIONS = [
-  {
-    slug: 'girls',
-    name: 'Baby Flora',
-    audience: 'For girls',
-    blurb: 'Frocks, denim sets and winter outfits in sizes 18 to 28.',
-    price: 'Rs 1,400 to Rs 1,600',
-    image: '/images/hero/girls-pink.jpg',
-    imageAlt: 'Girl in a pink Baby Flora frock with white trousers',
-    imageWidth: 480,
-    imageHeight: 998,
-    cta: 'Shop girls',
-  },
-  {
-    slug: 'boys',
-    name: 'National Garments',
-    audience: 'For boys',
-    blurb: 'Kurta shalwar and embroidered waistcoat sets for special occasions.',
-    price: 'Rs 2,000 to Rs 2,200',
-    image: '/images/hero/boys-brown.jpg',
-    imageAlt: 'Boy in a brown waistcoat and kurta shalwar set',
-    imageWidth: 461,
-    imageHeight: 992,
-    cta: 'Shop boys',
-  },
-]
 
-function PromiseStrip() {
-  const items = [
+const GIRLS: SplitSide = {
+  slug: 'girls',
+  name: 'Baby Flora',
+  audience: 'For girls',
+  blurb: 'Frocks, denim sets and winter outfits in sizes 18 to 28.',
+  price: 'Rs 1,400 to Rs 1,600',
+  cta: 'Shop girls',
+  image: { src: '/images/hero/girls-pink.jpg', alt: 'Girl in a pink Baby Flora frock with white trousers', width: 480, height: 998 },
+}
+
+const BOYS: SplitSide = {
+  slug: 'boys',
+  name: 'National Garments',
+  audience: 'For boys',
+  blurb: 'Kurta shalwar and embroidered waistcoat sets for special occasions.',
+  price: 'Rs 2,000 to Rs 2,200',
+  cta: 'Shop boys',
+  image: { src: '/images/hero/boys-brown.jpg', alt: 'Boy in a brown waistcoat and kurta shalwar set', width: 461, height: 992 },
+}
+
+function promiseItems() {
+  return [
     'Cash on delivery across Pakistan',
     'Free shipping on orders over Rs 5,000',
     `Help on WhatsApp ${STORE_INFO.phone}`,
@@ -88,60 +91,38 @@ function PromiseStrip() {
     'Baby Flora for girls, sizes 18 to 28',
     'Boys sizes 14 to 30',
   ]
-  // The list is drawn twice so the strip can loop without a gap.
-  const loop = [...items, ...items]
-  return (
-    <div className="marquee overflow-hidden bg-gold py-3.5 text-night">
-      <p className="sr-only">{items.join('. ')}</p>
-      <div aria-hidden="true" className="marquee-track flex w-max items-center">
-        {loop.map((item, i) => (
-          <span key={i} className="flex items-center whitespace-nowrap font-display text-lg">
-            <span className="px-7">{item}</span>
-            <span className="inline-block h-1.5 w-1.5 rotate-45 bg-night" />
-          </span>
-        ))}
-      </div>
-    </div>
-  )
+}
+
+type CatalogProduct = Awaited<ReturnType<typeof getCatalogData>>['products'][number]
+
+function sizesLabel(p: CatalogProduct) {
+  const nums = Array.from(new Set(p.variants.map((v) => v.size)))
+  const numeric = nums.every((s) => /^\d+$/.test(s))
+  if (numeric && nums.length > 1) {
+    const sorted = nums.map(Number).sort((a, b) => a - b)
+    return `${sorted[0]} to ${sorted[sorted.length - 1]}`
+  }
+  return nums.join(', ')
+}
+
+// Girls and boys taken in turn, so both sections show up early.
+function alternate(all: CatalogProduct[]) {
+  const girls = all.filter((p) => p.category.slug === 'girls')
+  const boys = all.filter((p) => p.category.slug === 'boys')
+  const out: CatalogProduct[] = []
+  for (let i = 0; i < Math.max(girls.length, boys.length); i++) {
+    if (girls[i]) out.push(girls[i])
+    if (boys[i]) out.push(boys[i])
+  }
+  return out
 }
 
 function Collections() {
   return (
-    <section aria-labelledby="collections-heading" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
-      <h2 id="collections-heading" className="font-display text-3xl text-stone-950 sm:text-4xl">
-        Shop by collection
-      </h2>
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {COLLECTIONS.map((c) => (
-          <Link
-            key={c.slug}
-            href={`/shop?category=${c.slug}`}
-            className="group relative isolate flex min-h-[460px] flex-col justify-end overflow-hidden rounded-[28px] bg-night p-7 text-white sm:min-h-[560px] sm:p-9"
-          >
-            <Image
-              src={c.image}
-              alt={c.imageAlt}
-              width={c.imageWidth}
-              height={c.imageHeight}
-              sizes="(min-width: 768px) 600px, 100vw"
-              className="absolute inset-0 -z-10 h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(8,36,28,0.95)_0%,rgba(8,36,28,0.55)_38%,transparent_65%)]"
-            />
-            <span aria-hidden="true" className="absolute inset-3 -z-10 rounded-[22px] border border-gold/0 transition group-hover:border-gold/60" />
-            <p className="text-sm text-gold-soft">{c.audience}</p>
-            <p className="mt-1 font-display text-4xl sm:text-5xl">{c.name}</p>
-            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-[#E4DECF]">{c.blurb}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <span className="inline-flex rounded-full bg-gold px-6 py-3 text-sm font-semibold text-night transition group-hover:bg-[#D6B266]">
-                {c.cta}
-              </span>
-              <span className="text-sm font-medium text-white">{c.price}</span>
-            </div>
-          </Link>
-        ))}
+    <section aria-labelledby="collections-heading" className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8">
+      <SectionHeading id="collections-heading" label="Two collections" lines={['One for girls,', 'one for boys']} />
+      <div className="mt-10">
+        <CollectionSplit girls={GIRLS} boys={BOYS} />
       </div>
     </section>
   )
@@ -149,92 +130,212 @@ function Collections() {
 
 const PER_SECTION = 4
 
-async function FeaturedOutfits() {
-  // Four outfits from each section: featured ones first, then the newest.
+// Featured row, one-outfit-at-a-time showcase and photo wall share one
+// catalogue read, so the database is asked once for the whole homepage.
+async function CatalogSections() {
   const { products: all } = await getCatalogData()
-  const products = ['girls', 'boys'].flatMap((slug) =>
-    all.filter((p) => p.category.slug === slug).slice(0, PER_SECTION)
-  )
-  if (products.length === 0) return null
+  if (all.length === 0) return null
+
+  // Four outfits from each section: featured ones first, then the newest.
+  const featured = ['girls', 'boys'].flatMap((slug) => all.filter((p) => p.category.slug === slug).slice(0, PER_SECTION))
+  const featuredIds = new Set(featured.map((p) => p.id))
+
+  // Showcase: outfits not already in the featured row, girls and boys in turn.
+  const rest = alternate(all.filter((p) => !featuredIds.has(p.id)))
+  const showcase: ShowcaseItem[] = (rest.length >= 4 ? rest : alternate(all)).slice(0, 6).map((p) => {
+    const prices = p.variants.map((v) => v.priceOverridePkr ?? p.pricePkr)
+    const min = prices.length ? Math.min(...prices) : p.pricePkr
+    const was = compareAtFor(min, p)
+    return {
+      slug: p.slug,
+      title: p.title,
+      section: p.category.slug === 'girls' ? 'Baby Flora, for girls' : 'National Garments, for boys',
+      sizes: sizesLabel(p),
+      price: prices.length && Math.max(...prices) !== min ? `From ${formatPkr(min)}` : formatPkr(min),
+      was: was ? formatPkr(was) : null,
+      fabric: p.fabric,
+      image: parseImagesJson(p.imagesJson)[0],
+    }
+  })
+
+  const wall: WallPhoto[] = alternate(all)
+    .slice(0, 9)
+    .map((p) => {
+      const src = parseImagesJson(p.imagesJson)[0]
+      const [width, height] = IMAGE_SIZES[src] ?? [900, 1200]
+      return { src, width, height, alt: p.title, href: `/products/${p.slug}` }
+    })
 
   return (
-    <section aria-labelledby="featured-heading" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="featured-heading" className="font-display text-3xl text-stone-950 sm:text-4xl">
-          Loved by our customers
-        </h2>
-        <Link
-          href="/shop"
-          className="text-sm font-medium text-emerald-brand underline decoration-gold decoration-2 underline-offset-[6px] hover:decoration-emerald-brand"
-        >
-          See every outfit
-        </Link>
-      </div>
+    <RevealScope>
+      <section aria-labelledby="featured-heading" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading id="featured-heading" label="Featured outfits" lines={['Picked for', 'this season']} />
+          <Link
+            href="/shop"
+            className="text-sm font-medium text-emerald-brand underline decoration-gold decoration-2 underline-offset-[6px] hover:decoration-emerald-brand"
+          >
+            See every outfit
+          </Link>
+        </div>
+        <div className="mt-10" data-reveal="fade">
+          <ProductCarousel label="Featured outfits">
+            {featured.map((product) => (
+              <div key={product.id} className="w-[62%] shrink-0 snap-start sm:w-[30%] lg:w-[23%]">
+                <ProductCard product={product} />
+              </div>
+            ))}
+          </ProductCarousel>
+        </div>
+      </section>
 
-      <div className="mt-8">
-        <ProductCarousel label="Featured outfits">
-          {products.map((product) => (
-            <div key={product.id} className="w-[62%] shrink-0 snap-start sm:w-[30%] lg:w-[23%]">
-              <ProductCard product={product} />
-            </div>
-          ))}
-        </ProductCarousel>
-      </div>
-    </section>
+      {showcase.length > 0 && (
+        <section aria-labelledby="showcase-heading" className="relative rounded-t-[40px] bg-night text-white sm:rounded-t-[56px]">
+          <span aria-hidden="true" className="outline-word pointer-events-none absolute right-0 top-10 select-none font-display text-[22vw] leading-none lg:text-[13rem]">
+            Outfits
+          </span>
+          <div className="relative mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
+            <SectionHeading id="showcase-heading" tone="dark" label="One at a time" lines={['A closer look', 'at each outfit']} />
+          </div>
+          <OutfitShowcase items={showcase} />
+        </section>
+      )}
+
+      <section aria-labelledby="wall-heading" className="relative -mt-10 rounded-t-[40px] bg-ivory sm:rounded-t-[56px]">
+        <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading id="wall-heading" label="The catalogue" lines={['Every detail,', 'up close']} />
+            <p className="max-w-sm text-[15px] leading-relaxed text-stone-700">
+              The pictures from our catalogue. Tap any outfit to see it full screen.
+            </p>
+          </div>
+          <PhotoWall photos={wall} />
+        </div>
+      </section>
+    </RevealScope>
   )
 }
 
 function HowToOrder() {
   const bankReady = isBankTransferReady()
-  const items = [
+  const steps = [
+    { title: 'Pick an outfit and size', text: 'Use the size finder or browse girls and boys. Each outfit lists its sizes and price.' },
+    { title: 'Add to bag and check out', text: 'Enter your name, phone and address. No account needed.' },
     {
-      icon: Banknote,
-      title: 'Cash on delivery',
-      text: 'Pay the rider in cash when your parcel arrives, anywhere in Pakistan.',
+      title: 'Pay the way you like',
+      text: bankReady
+        ? `Cash on delivery anywhere in Pakistan, or bank transfer to our ${STORE_INFO.bank.bankName} account.`
+        : 'Cash on delivery anywhere in Pakistan.',
     },
-    ...(bankReady
-      ? [
-          {
-            icon: Landmark,
-            title: 'Bank transfer',
-            text: `Prefer to pay first? Transfer to our ${STORE_INFO.bank.bankName} account; details are shown at checkout.`,
-          },
-        ]
-      : []),
-    {
-      icon: MessageCircle,
-      title: 'Help on WhatsApp',
-      text: `Not sure about a size or colour? Message us on ${STORE_INFO.phone}.`,
-      href: whatsappLink(),
-    },
+    { title: 'Track your order', text: 'Check your order status any time with your order number.' },
   ]
-
   return (
     <section aria-labelledby="ordering-heading" className="bg-[#F3EEE2]">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <h2 id="ordering-heading" className="font-display text-3xl text-stone-950">
-          Ordering made simple
-        </h2>
-        <div className="mt-8 grid gap-8 sm:grid-cols-3">
-          {items.map((item) => {
-            const Icon = item.icon
-            const body = (
-              <>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/60 text-emerald-brand">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <p className="mt-4 text-lg font-semibold text-stone-950">{item.title}</p>
-                <p className="mt-1.5 max-w-xs text-[15px] leading-relaxed text-stone-700">{item.text}</p>
-              </>
-            )
-            return 'href' in item && item.href ? (
-              <a key={item.title} href={item.href} target="_blank" rel="noopener noreferrer" className="block hover:opacity-80">
-                {body}
-              </a>
-            ) : (
-              <div key={item.title}>{body}</div>
-            )
-          })}
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <SectionHeading id="ordering-heading" label="How ordering works" lines={['Four simple steps', 'to your door']} />
+        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal="group">
+          {steps.map((step, i) => (
+            <li key={step.title} className="border-t border-gold/60 pt-5">
+              <p className="font-display text-4xl text-[#8A6D2C]">{String(i + 1).padStart(2, '0')}</p>
+              <p className="mt-4 text-lg font-semibold text-stone-950">{step.title}</p>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-stone-700">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link href="/orders/track" className="inline-flex items-center gap-2 rounded-full border border-night/30 px-6 py-3 text-sm font-semibold text-night hover:border-gold">
+            Track an order
+          </Link>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-night/30 px-6 py-3 text-sm font-semibold text-night hover:border-gold">
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Ask on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// Only answers the shop has confirmed. Delivery times and returns are left
+// out until the client gives their real rules.
+function Questions() {
+  const bankReady = isBankTransferReady()
+  const faqs = [
+    {
+      q: 'How do I pay?',
+      a: bankReady
+        ? `Cash on delivery: pay the rider when your parcel arrives. You can also pay first by bank transfer to our ${STORE_INFO.bank.bankName} account; the details are shown at checkout.`
+        : 'Cash on delivery: pay the rider when your parcel arrives.',
+    },
+    { q: 'Do you deliver to my city?', a: 'We deliver across Pakistan with cash on delivery.' },
+    { q: 'Is shipping free?', a: 'Shipping is free on orders over Rs 5,000. The checkout shows any shipping charge before you place the order.' },
+    {
+      q: 'Which sizes do you have?',
+      a: 'Baby Flora girls outfits come in sizes 18 to 28, and boys outfits in sizes 14 to 30. Each outfit page shows the sizes in stock.',
+    },
+    { q: 'I’m not sure which size to pick. Can you help?', a: `Yes. Message us on WhatsApp at ${STORE_INFO.phone} with your child’s age and height and we’ll suggest a size.` },
+    { q: 'How do I check my order?', a: 'Open Track Order and enter your order number and phone number.' },
+  ]
+  return (
+    <section aria-labelledby="faq-heading" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <SectionHeading id="faq-heading" label="Questions" lines={['Questions', 'parents ask us']} />
+          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-stone-700">
+            Can&apos;t find your answer?{' '}
+            <Link href="/contact" className="font-medium text-emerald-brand underline decoration-gold decoration-2 underline-offset-4">
+              Contact us
+            </Link>
+            .
+          </p>
+        </div>
+        <div className="lg:col-span-7" data-reveal="group">
+          {faqs.map((f) => (
+            <details key={f.q} className="group border-b border-gold/40 py-1 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium text-stone-950 hover:text-emerald-brand">
+                {f.q}
+                <Plus className="h-5 w-5 shrink-0 text-[#8A6D2C] transition group-open:rotate-45" aria-hidden="true" />
+              </summary>
+              <p className="max-w-2xl pb-6 text-[15px] leading-relaxed text-stone-700">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function FinalBanner() {
+  return (
+    <section aria-labelledby="final-heading" className="px-4 pb-24 sm:px-6 lg:px-8">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 overflow-hidden rounded-[36px] bg-night px-6 py-14 sm:px-12 lg:grid-cols-2 lg:py-0">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/2 h-[40rem] w-[40rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(200,162,80,0.18),transparent_62%)]" />
+        <div className="relative lg:py-20">
+          <SectionHeading id="final-heading" tone="dark" label="Ready when you are" lines={['Dress them up', 'for the next occasion']} />
+          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-[#D9D3C3]">
+            Pay cash when the parcel arrives. Free shipping on orders over Rs&nbsp;5,000.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/shop" className="inline-flex rounded-full bg-gold px-8 py-3.5 text-[15px] font-semibold text-night transition hover:bg-[#D6B266]">
+              Shop the collection
+            </Link>
+            <Link href="/contact" className="inline-flex rounded-full border border-[#F4EEDF]/50 px-8 py-3.5 text-[15px] font-semibold text-white transition hover:border-gold hover:text-gold">
+              Contact us
+            </Link>
+          </div>
+        </div>
+        <div className="relative mx-auto w-[62%] max-w-[300px] lg:mt-14 lg:self-end">
+          <span aria-hidden="true" className="arch absolute -inset-3 border border-gold/60" />
+          <div className="arch relative aspect-[3/5] overflow-hidden bg-[#123F33]" data-reveal="curtain">
+            <Image
+              src="/images/hero/boys-lightblue.jpg"
+              alt="Boy in a light blue kurta and embroidered waistcoat set"
+              width={479}
+              height={1108}
+              sizes="300px"
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -243,31 +344,34 @@ function HowToOrder() {
 
 export default function HomePage() {
   return (
-    <div>
-      <HomeHeroSlider slides={SLIDES} />
+    <RevealScope>
+      <HomeHeroSlider
+        slides={SLIDES}
+        facts={['Cash on delivery across Pakistan', 'Free shipping over Rs 5,000', 'Sizes 14 to 30']}
+      />
 
       {/* The size finder overlaps the bottom of the banner */}
-      <div className="relative z-10 mx-auto -mt-20 max-w-7xl px-4 sm:-mt-24 sm:px-6 lg:px-8">
+      <div id="size-finder" className="relative z-10 mx-auto -mt-20 max-w-7xl scroll-mt-28 px-4 sm:-mt-24 sm:px-6 lg:px-8">
         <SizeFinder />
       </div>
 
       <div className="mt-14">
-        <PromiseStrip />
+        <PromiseStrip items={promiseItems()} />
       </div>
 
       <Collections />
 
       <Suspense
         fallback={
-          <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-stone-600 sm:px-6 lg:px-8">
-            Loading outfits...
-          </div>
+          <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-stone-600 sm:px-6 lg:px-8">Loading outfits...</div>
         }
       >
-        <FeaturedOutfits />
+        <CatalogSections />
       </Suspense>
 
       <HowToOrder />
-    </div>
+      <Questions />
+      <FinalBanner />
+    </RevealScope>
   )
 }

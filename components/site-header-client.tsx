@@ -1,10 +1,10 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { Menu, Search, ShieldCheck, ShoppingBag, User, X } from 'lucide-react'
 import { useCart } from './cart-provider'
+import { SearchDialog } from './search-dialog'
 
 export interface HeaderUser {
   id: string
@@ -16,23 +16,49 @@ export interface HeaderUser {
 export function SiteHeaderClient({ user }: { user: HeaderUser | null }) {
   const { totalItems, openDrawer } = useCart()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [searchQuery, setSearchQuery] = useState('')
-  const router = useRouter()
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
-  function handleSearch(e: React.FormEvent) {
-    e.preventDefault()
-    const trimmed = searchQuery.trim()
-    setMobileMenuOpen(false)
-    if (trimmed) {
-      router.push(`/shop?q=${encodeURIComponent(trimmed)}`)
-    } else {
-      router.push('/shop')
+  // After scrolling, the header turns to frosted glass and the top bar folds away.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // "/" or Ctrl+K opens search from anywhere (unless typing in a field).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      const typing = t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable
+      if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) {
+        e.preventDefault()
+        setSearchOpen(true)
+      }
     }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  function openSearch() {
+    setMobileMenuOpen(false)
+    setSearchOpen(true)
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gold/40 bg-ivory/90 backdrop-blur-md">
-      <div className="bg-night px-4 py-2 text-center text-xs tracking-wide text-[#E9E1CC]">
+    <header
+      className={`sticky top-0 z-40 border-b transition-[background-color,box-shadow,border-color] duration-500 ${
+        scrolled
+          ? 'border-gold/30 bg-ivory/70 shadow-[0_10px_30px_-18px_rgba(11,51,40,0.45)] backdrop-blur-xl backdrop-saturate-150'
+          : 'border-gold/40 bg-ivory/95'
+      }`}
+    >
+      <div
+        className={`overflow-hidden bg-night px-4 text-center text-xs tracking-wide text-[#E9E1CC] transition-all duration-500 ${
+          scrolled ? 'max-h-0 py-0' : 'max-h-12 py-2'
+        }`}
+      >
         <span>Cash on delivery across Pakistan</span>
         <span aria-hidden="true" className="mx-3 inline-block h-1 w-1 rotate-45 bg-gold align-middle" />
         <span>Free shipping on orders over Rs 5,000</span>
@@ -90,7 +116,7 @@ export function SiteHeaderClient({ user }: { user: HeaderUser | null }) {
           </Link>
           <Link
             href="/brands"
-            className="text-[15px] text-stone-700 hover:text-emerald-brand"
+            className="hidden text-[15px] text-stone-700 hover:text-emerald-brand xl:inline"
           >
             Brands
           </Link>
@@ -109,45 +135,34 @@ export function SiteHeaderClient({ user }: { user: HeaderUser | null }) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <form onSubmit={handleSearch} role="search" className="hidden items-center md:flex lg:hidden xl:flex">
-            <label htmlFor="desktop-search-input" className="sr-only">
-              Search clothing, fabrics, or brands
-            </label>
-            <div className="relative">
-              <input
-                id="desktop-search-input"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search outfits..."
-                className="w-40 rounded-full xl:w-52 border border-stone-300 bg-white py-2 pl-4 pr-9 text-sm text-stone-900 placeholder:text-stone-500 focus:border-gold focus:outline-none"
-              />
-              <button
-                type="submit"
-                aria-label="Submit catalog search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-stone-600 hover:text-stone-950"
-              >
-                <Search className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </form>
+          <button
+            type="button"
+            onClick={openSearch}
+            aria-label="Search outfits"
+            aria-keyshortcuts="/ Control+K"
+            className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white p-2 text-sm text-stone-600 hover:border-gold md:w-36 md:px-4 lg:w-auto lg:p-2 xl:w-52 xl:px-4"
+          >
+            <Search className="h-4 w-4 text-stone-700" aria-hidden="true" />
+            <span className="hidden md:inline lg:hidden xl:inline">Search outfits...</span>
+          </button>
 
           {user?.role === 'ADMIN' && (
             <Link
               href="/admin"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-emerald-800/30 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-[#0F4C3A] hover:bg-emerald-100"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-emerald-800/30 bg-emerald-50 px-2 py-1.5 2xl:px-3 text-xs font-semibold text-[#0F4C3A] hover:bg-emerald-100"
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              <span>Admin</span>
+              <span className="sr-only 2xl:not-sr-only">Admin</span>
             </Link>
           )}
 
           <Link
             href={user ? '/account' : '/auth/login'}
-            className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 hover:border-gold"
+            aria-label={user ? 'My account' : undefined}
+            className="hidden items-center gap-1.5 rounded-full sm:inline-flex border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 hover:border-gold"
           >
             <User className="h-4 w-4 text-stone-700" aria-hidden="true" />
-            <span className="hidden whitespace-nowrap sm:inline">{user ? user.name.split(' ')[0] : 'Sign In'}</span>
+            <span className={`hidden whitespace-nowrap ${user ? '2xl:inline' : 'sm:inline'}`}>{user ? user.name.split(' ')[0] : 'Sign In'}</span>
           </Link>
 
           <button
@@ -170,25 +185,6 @@ export function SiteHeaderClient({ user }: { user: HeaderUser | null }) {
           id="mobile-primary-nav"
           className="border-t border-stone-200 bg-white px-4 py-4 lg:hidden"
         >
-          <form onSubmit={handleSearch} role="search" className="mb-4 flex gap-2">
-            <label htmlFor="mobile-search-input" className="sr-only">
-              Search catalog
-            </label>
-            <input
-              id="mobile-search-input"
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search outfits..."
-              className="flex-1 rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-900"
-            />
-            <button
-              type="submit"
-              className="rounded-full bg-night px-5 py-2 text-sm font-semibold text-white"
-            >
-              Search
-            </button>
-          </form>
 
           <nav aria-label="Mobile" className="grid grid-cols-2 gap-2">
             <Link
@@ -233,6 +229,13 @@ export function SiteHeaderClient({ user }: { user: HeaderUser | null }) {
             >
               Contact us
             </Link>
+            <Link
+              href={user ? '/account' : '/auth/login'}
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-lg bg-stone-100 px-3 py-2.5 text-sm font-medium text-stone-800 sm:hidden"
+            >
+              {user ? 'My account' : 'Sign in'}
+            </Link>
             {user?.role === 'ADMIN' && (
               <Link
                 href="/admin"
@@ -245,6 +248,7 @@ export function SiteHeaderClient({ user }: { user: HeaderUser | null }) {
           </nav>
         </div>
       )}
+      <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   )
 }

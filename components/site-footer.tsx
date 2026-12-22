@@ -5,6 +5,19 @@ import { whatsappLink } from './whatsapp-button'
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t-4 border-gold bg-night text-[#DCD5C3]">
+      {/* Huge outlined words drifting sideways */}
+      <div aria-hidden="true" className="overflow-hidden border-b border-[#F4EEDF]/10 py-6">
+        <div className="marquee-track flex w-max items-center">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <span key={i} className="outline-word flex items-center whitespace-nowrap font-display text-6xl leading-none sm:text-8xl">
+              <span className="px-8">National Garments</span>
+              <span className="inline-block h-3 w-3 rotate-45 bg-gold/40" />
+              <span className="px-8">Baby Flora</span>
+              <span className="inline-block h-3 w-3 rotate-45 bg-gold/40" />
+            </span>
+          ))}
+        </div>
+      </div>
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
