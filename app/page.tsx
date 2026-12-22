@@ -19,10 +19,10 @@ const SLIDES: HeroSlide[] = [
     text: 'Embroidered waistcoat sets for boys and the Baby Flora collection for girls. Cash on delivery across Pakistan.',
     cta: { label: 'Shop the collection', href: '/shop' },
     image: {
-      src: '/images/hero/boys-purple.jpg',
-      alt: 'Boy in a purple embroidered waistcoat with shalwar kameez',
-      width: 413,
-      height: 948,
+      src: '/images/hero/boys-navy.jpg',
+      alt: 'Boy in a navy kurta with an embroidered waistcoat, standing in a garden archway',
+      width: 465,
+      height: 1034,
     },
   },
   {
@@ -44,10 +44,10 @@ const SLIDES: HeroSlide[] = [
     text: 'Kurta shalwar and embroidered waistcoat sets in sizes 14 to 30, from Rs 2,000.',
     cta: { label: 'Shop boys', href: '/shop?category=boys' },
     image: {
-      src: '/images/hero/boys-navy.jpg',
-      alt: 'Boy in a navy kurta with an embroidered waistcoat',
-      width: 465,
-      height: 1016,
+      src: '/images/hero/boys-lightblue.jpg',
+      alt: 'Boy in a light blue kurta and embroidered waistcoat set',
+      width: 479,
+      height: 1108,
     },
   },
 ]
