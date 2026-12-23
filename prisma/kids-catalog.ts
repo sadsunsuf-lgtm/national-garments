@@ -540,6 +540,14 @@ export const BOYS_PRODUCTS: KidsProductEntry[] = [
     sizes: sizeRange(14, 24),
     description: 'Embroidered open-front sherwani with a border down the front and a geometric hem.',
   },
+  {
+    slug: 'boys-black-leaf-waistcoat-set',
+    title: 'Black Leaf Embroidered Waistcoat Set',
+    image: '/images/kids/boys/boys-35.jpg',
+    colorName: 'Black',
+    sizes: sizeRange(14, 24),
+    description: 'Textured black waistcoat with embroidered collar, leaf motif and maroon pocket square, with matching kurta and normal shalwar.',
+  },
 ]
 
 // Swatch colours for the product page buttons (display only, close to the chart).
