@@ -78,6 +78,7 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
   '/images/kids/boys/boys-33.jpg': [732, 1280],
   '/images/kids/boys/boys-33-2.jpg': [960, 1280],
   '/images/kids/boys/boys-34.jpg': [960, 1280],
+  '/images/kids/boys/boys-35.jpg': [864, 1152],
   '/images/kids/girls/baby-flora-01.jpg': [896, 1200],
   '/images/kids/girls/baby-flora-02.jpg': [896, 1195],
   '/images/kids/girls/baby-flora-03.jpg': [965, 1280],
