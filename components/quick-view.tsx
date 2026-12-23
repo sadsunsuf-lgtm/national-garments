@@ -2,7 +2,7 @@
 
 import { Portal } from '@/components/portal'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Image from 'next/image'
+import { ProductImage } from '@/components/product-image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight, Eye, Minus, Plus, X } from 'lucide-react'
 import { useCart } from './cart-provider'
@@ -127,7 +127,7 @@ function QuickViewDialog({ product, onClose }: { product: QuickViewProduct; onCl
           {/* Photos */}
           <div className="relative bg-white">
             <div className="relative aspect-[3/4]">
-              <Image
+              <ProductImage
                 key={product.images[photo]}
                 src={product.images[photo]}
                 alt={`${product.title}, photo ${photo + 1} of ${product.images.length}`}

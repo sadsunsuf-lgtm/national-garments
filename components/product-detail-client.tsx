@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useMemo, useState } from 'react'
-import Image from 'next/image'
+import { ProductImage } from '@/components/product-image'
 import { useRouter } from 'next/navigation'
 import { Banknote, Check, Minus, Plus, ShieldCheck, ShoppingBag, Truck } from 'lucide-react'
 import { useCart } from './cart-provider'
@@ -51,6 +51,7 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
   )
   const [quantity, setQuantity] = useState(1)
   const [addedFeedback, setAddedFeedback] = useState(false)
+  const [imageIndex, setImageIndex] = useState(0)
 
   const { addItem } = useCart()
   const router = useRouter()
@@ -134,9 +135,9 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
     <div className="grid gap-10 lg:grid-cols-12">
       <div className="lg:col-span-6">
         <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
-          <Image
-            src={product.images[0]}
-            alt={product.title}
+          <ProductImage
+            src={product.images[imageIndex] ?? product.images[0]}
+            alt={imageIndex === 0 ? product.title : `${product.title}, photo ${imageIndex + 1}`}
             width={600}
             height={720}
             sizes="(min-width: 1024px) 50vw, 100vw"
@@ -144,6 +145,26 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
             className="aspect-[3/4] w-full bg-stone-50 object-contain"
           />
         </div>
+        {product.images.length > 1 && (
+          <div className="mt-3 flex flex-wrap gap-3" role="group" aria-label="Photos of this outfit">
+            {product.images.map((src, index) => (
+              <button
+                key={src}
+                type="button"
+                aria-label={`Show photo ${index + 1} of ${product.images.length}`}
+                aria-pressed={index === imageIndex}
+                onClick={() => setImageIndex(index)}
+                className={`w-20 overflow-hidden rounded-lg border bg-white transition ${
+                  index === imageIndex
+                    ? 'border-[#0F4C3A] ring-2 ring-[#0F4C3A]'
+                    : 'border-stone-200 hover:border-stone-500'
+                }`}
+              >
+                <ProductImage src={src} alt="" width={160} height={213} sizes="80px" className="aspect-[3/4] w-full object-cover" />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="lg:col-span-6">
@@ -227,7 +248,9 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
             </div>
             {colors.length > 1 && (
               <p className="mt-1.5 text-xs text-stone-600">
-                The photo shows {colors[0].name}. Other colours are from the colour chart.
+                {product.images.length > 1
+                  ? `The first photo shows ${colors[0].name}. See the other photos and the colour chart for more colours.`
+                  : `The photo shows ${colors[0].name}. Other colours are from the colour chart.`}
               </p>
             )}
 

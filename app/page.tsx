@@ -17,7 +17,7 @@ import { whatsappLink } from '@/components/whatsapp-button'
 import { RevealScope } from '@/components/motion-root'
 import { formatPkr, parseImagesJson } from '@/lib/format'
 import { compareAtFor } from '@/lib/compare-at'
-import { IMAGE_SIZES } from '@/lib/image-sizes'
+import { imageSize } from '@/lib/image-sizes'
 
 // Banner photos are cropped from the client's own product pictures
 // (public/images/kids/...), with the catalogue text removed.
@@ -162,7 +162,7 @@ async function CatalogSections() {
     .slice(0, 9)
     .map((p) => {
       const src = parseImagesJson(p.imagesJson)[0]
-      const [width, height] = IMAGE_SIZES[src] ?? [900, 1200]
+      const [width, height] = imageSize(src)
       return { src, width, height, alt: p.title, href: `/products/${p.slug}` }
     })
 

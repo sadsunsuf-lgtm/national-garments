@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import Image from 'next/image'
+import { ProductImage } from '@/components/product-image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { AlertCircle, Banknote, CheckCircle2, Lock, Tag, Truck } from 'lucide-react'
@@ -515,7 +515,7 @@ export function CheckoutClient({
             {(quote?.items ?? []).map((item) => (
               <li key={item.variantId} className="flex items-center justify-between gap-3 py-3 text-sm">
                 <div className="flex items-center gap-3">
-                  <Image
+                  <ProductImage
                     src={item.image}
                     alt={item.productTitle}
                     width={48}

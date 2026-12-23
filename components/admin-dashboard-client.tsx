@@ -2,9 +2,10 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { Check, MessageCircle, Package, ShoppingBag, ShieldAlert } from 'lucide-react'
+import { Check, MessageCircle, Package, Pencil, Plus, ShoppingBag, ShieldAlert } from 'lucide-react'
 import { formatPkr, ORDER_STATUS_META, PAYMENT_STATUS_META } from '@/lib/format'
 import { nextOrderStatusOptions } from '@/lib/order-status'
+import { ProductImage } from '@/components/product-image'
 
 export interface AdminOrderRow {
   id: string
@@ -31,6 +32,7 @@ export interface AdminProductRow {
   slug: string
   title: string
   brandName: string
+  image: string
   pricePkr: number
   isActive: boolean
   isFeatured: boolean
@@ -62,14 +64,17 @@ const PAYMENT_STATUS_OPTIONS = [
 export function AdminDashboardClient({
   initialOrders,
   initialProducts,
+  initialTab,
 }: {
   initialOrders: AdminOrderRow[]
   initialProducts: AdminProductRow[]
+  initialTab: 'orders' | 'inventory'
 }) {
   const [orders, setOrders] = useState<AdminOrderRow[]>(initialOrders)
   const [products, setProducts] = useState<AdminProductRow[]>(initialProducts)
   const [statusFilter, setStatusFilter] = useState<string>('ALL')
-  const [activeTab, setActiveTab] = useState<'orders' | 'inventory'>('orders')
+  const [activeTab, setActiveTab] = useState<'orders' | 'inventory'>(initialTab)
+  const [itemSearch, setItemSearch] = useState('')
   const [savingKey, setSavingKey] = useState<string | null>(null)
   const [feedback, setFeedback] = useState<string | null>(null)
 
@@ -86,6 +91,11 @@ export function AdminDashboardClient({
 
   const visibleOrders =
     statusFilter === 'ALL' ? orders : orders.filter((o) => o.orderStatus === statusFilter)
+
+  const search = itemSearch.trim().toLowerCase()
+  const visibleProducts = search
+    ? products.filter((p) => `${p.title} ${p.brandName}`.toLowerCase().includes(search))
+    : products
 
   async function handleOrderUpdate(
     orderId: string,
@@ -195,7 +205,7 @@ export function AdminDashboardClient({
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className={`${activeTab === 'inventory' ? 'hidden sm:grid' : 'grid'} gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
         <div className="rounded-xl border border-stone-200 bg-white p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
             Total Orders
@@ -254,7 +264,7 @@ export function AdminDashboardClient({
             }`}
           >
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-            <span>Inventory ({products.length})</span>
+            <span>Items ({products.length})</span>
           </button>
         </div>
 
@@ -308,7 +318,7 @@ export function AdminDashboardClient({
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-serif text-xl font-bold text-stone-950">
-              Catalog &amp; Variant Stock
+              Items &amp; Stock
             </h2>
             <p className="flex items-center gap-1.5 text-xs text-stone-600">
               <ShieldAlert className="h-4 w-4 text-amber-700" aria-hidden="true" />
@@ -316,14 +326,42 @@ export function AdminDashboardClient({
             </p>
           </div>
 
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/admin/products/new"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F4C3A] px-6 py-3.5 text-base font-semibold text-white hover:bg-[#0B3A2C]"
+            >
+              <Plus className="h-5 w-5" aria-hidden="true" />
+              Add new item
+            </Link>
+            <input
+              type="search"
+              value={itemSearch}
+              onChange={(e) => setItemSearch(e.target.value)}
+              placeholder="Search items"
+              aria-label="Search items"
+              className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-stone-950"
+            />
+          </div>
+
           <div className="space-y-4">
-            {products.map((product) => (
+            {visibleProducts.length === 0 && <p className="text-sm text-stone-600">No item found.</p>}
+            {visibleProducts.map((product) => (
               <div
                 key={product.id}
                 className="rounded-xl border border-stone-200 bg-white p-5 space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-3">
-                  <div>
+                  <div className="flex items-center gap-4">
+                    <ProductImage
+                      src={product.image}
+                      alt=""
+                      width={60}
+                      height={80}
+                      sizes="60px"
+                      className="h-20 w-15 shrink-0 rounded-lg border border-stone-200 object-cover object-top"
+                    />
+                    <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#0F4C3A]">
                       {product.brandName}
                     </p>
@@ -336,9 +374,17 @@ export function AdminDashboardClient({
                     <p className="text-xs font-semibold text-stone-700">
                       {formatPkr(product.pricePkr)}
                     </p>
+                    </div>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      href={`/admin/products/${product.id}`}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#0F4C3A] px-3 py-1.5 text-xs font-bold text-[#0F4C3A] hover:bg-emerald-50"
+                    >
+                      <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                      Edit
+                    </Link>
                     <button
                       type="button"
                       disabled={savingKey === `${product.id}-isActive`}
@@ -370,7 +416,11 @@ export function AdminDashboardClient({
                   </div>
                 </div>
 
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <details>
+                  <summary className="cursor-pointer py-1 text-sm font-semibold text-stone-800">
+                    Stock: {product.variants.reduce((sum, v) => sum + v.stock, 0)} pieces
+                  </summary>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {product.variants.map((variant) => (
                     <VariantStockEditor
                       key={variant.id}
@@ -380,6 +430,7 @@ export function AdminDashboardClient({
                     />
                   ))}
                 </div>
+                </details>
               </div>
             ))}
           </div>

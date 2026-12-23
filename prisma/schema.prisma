@@ -83,6 +83,9 @@ model Product {
   isActive         Boolean          @default(true)
   isPlaceholder    Boolean          @default(true)
   imagesJson       String
+  // CATALOG = from prisma/kids-catalog.ts; CATALOG_EDITED = changed in the admin
+  // screen; ADMIN = added there. The seed only updates CATALOG products.
+  origin           String           @default("CATALOG")
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
   brand            Brand            @relation(fields: [brandId], references: [id])
@@ -93,6 +96,15 @@ model Product {
   @@index([brandId])
   @@index([categoryId])
   @@index([isActive, isFeatured])
+}
+
+// Photos uploaded in the admin screen. Kept in the database, so they need no
+// other account and move together with it. Shown at /photos/<id>-<width>x<height>.
+model ProductPhoto {
+  id        String   @id
+  full      Bytes    // JPEG, longest side up to 1280 px
+  small     Bytes    // JPEG, up to 640 px wide
+  createdAt DateTime @default(now())
 }
 
 model ProductVariant {

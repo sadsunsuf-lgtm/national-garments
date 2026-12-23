@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
+import { ProductImage } from '@/components/product-image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { getLenis } from '@/components/motion-root'
@@ -164,7 +164,7 @@ export function OutfitShowcase({ items }: { items: ShowcaseItem[] }) {
               <span aria-hidden="true" className="arch absolute -inset-3 border border-gold/60" />
               <div className="arch relative aspect-[3/4] overflow-hidden bg-white">
                 {items.map((it, i) => (
-                  <Image
+                  <ProductImage
                     key={it.slug}
                     src={it.image}
                     alt={i === index ? it.title : ''}

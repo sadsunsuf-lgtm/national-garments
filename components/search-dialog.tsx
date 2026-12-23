@@ -2,7 +2,7 @@
 
 import { Portal } from '@/components/portal'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Image from 'next/image'
+import { ProductImage } from '@/components/product-image'
 import { useRouter } from 'next/navigation'
 import { Search, X } from 'lucide-react'
 import { useScrollLock } from './motion-root'
@@ -151,7 +151,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                       className={`flex w-full items-center gap-4 rounded-2xl p-2 text-left ${i === active ? 'bg-white ring-1 ring-gold' : ''}`}
                     >
                       <span className="relative h-16 w-12 shrink-0 overflow-hidden rounded-lg bg-white">
-                        <Image src={it.image} alt="" fill sizes="48px" className="object-contain" />
+                        <ProductImage src={it.image} alt="" fill sizes="48px" className="object-contain" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[15px] font-medium text-stone-950">{it.title}</span>
