@@ -41,8 +41,10 @@ export function generateMetadata(): Metadata {
       template: '%s | National Garments',
     },
     description: SITE_DESCRIPTION,
-    alternates: { canonical: '/' },
     robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
+    verification: process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : undefined,
     openGraph: {
       type: 'website',
       siteName: SITE_NAME,

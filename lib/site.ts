@@ -5,8 +5,8 @@ export function getSiteUrl(): string {
   return url.replace(/\/+$/, '')
 }
 
-// Search engines may only list the site when ALLOW_INDEXING is "true".
-// Keep it "false" on the free preview link; switch it on for the real domain.
+// Search engines may only list the site when ALLOW_INDEXING is "true"
+// (set in wrangler.jsonc for the live site; off on your own computer).
 export function isIndexingAllowed(): boolean {
   return process.env.ALLOW_INDEXING === 'true'
 }

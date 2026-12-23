@@ -1,4 +1,5 @@
 import { Suspense } from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getAvailableSizes, getCatalogData } from '@/lib/catalog'
 import { ProductCard } from '@/components/product-card'
@@ -9,6 +10,40 @@ interface ShopSearchParams {
   size?: string
   q?: string
   sort?: string
+}
+
+// The words Google shows for the shop and for the girls' and boys' sections.
+// Filtered and sorted views point to the plain section, so they are not listed twice.
+const SECTION_SEO: Record<string, { title: string; description: string }> = {
+  girls: {
+    title: "Girls' frocks and outfits (Baby Flora)",
+    description:
+      "Baby Flora girls' frocks and sets in Pakistan. See the sizes, colours and prices in PKR, and order online with Cash on Delivery.",
+  },
+  boys: {
+    title: "Boys' kurta shalwar and waistcoat sets",
+    description:
+      "National Garments boys' kurta shalwar and waistcoat sets in Pakistan. See the sizes, colours and prices in PKR, and order online with Cash on Delivery.",
+  },
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<ShopSearchParams>
+}): Promise<Metadata> {
+  const { category } = await searchParams
+  const section =
+    typeof category === 'string' && Object.hasOwn(SECTION_SEO, category)
+      ? SECTION_SEO[category]
+      : undefined
+  return {
+    title: section?.title ?? "Shop kids' clothes online",
+    description:
+      section?.description ??
+      "Shop kids' clothes online in Pakistan: girls' frocks and boys' kurta shalwar and waistcoat sets. Prices in PKR, Cash on Delivery.",
+    alternates: { canonical: section ? `/shop?category=${category}` : '/shop' },
+  }
 }
 
 async function ShopCatalogContent({
