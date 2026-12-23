@@ -28,6 +28,6 @@
     "ALLOW_INDEXING": "true",
     // The code from Google Search Console's "HTML tag" (only the content="..." part).
     // It is public, not a secret. Keep it here, or Google stops trusting the owner.
-    "GOOGLE_SITE_VERIFICATION": ""
+    "GOOGLE_SITE_VERIFICATION": "vS2gtPGzp_uuUnxiJGnWabCJbImDknyJQkp73YxcxY0"
   }
 }
