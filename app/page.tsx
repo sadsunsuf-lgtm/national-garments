@@ -1,4 +1,5 @@
 import { Suspense } from 'react'
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { MessageCircle, Plus } from 'lucide-react'
@@ -18,6 +19,9 @@ import { RevealScope } from '@/components/motion-root'
 import { formatPkr, parseImagesJson } from '@/lib/format'
 import { compareAtFor } from '@/lib/compare-at'
 import { imageSize } from '@/lib/image-sizes'
+
+// Each page names its own address, so Google does not treat them all as the homepage.
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 // Banner photos are cropped from the client's own product pictures
 // (public/images/kids/...), with the catalogue text removed.

@@ -1,7 +1,14 @@
 import { Suspense } from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { MapPin, ArrowRight } from 'lucide-react'
 import { getCatalogData } from '@/lib/catalog'
+
+export const metadata: Metadata = {
+  title: 'Our brands',
+  description: 'Baby Flora by National for girls and National Garments for boys.',
+  alternates: { canonical: '/brands' },
+}
 
 async function BrandsListContent() {
   const { brands } = await getCatalogData()

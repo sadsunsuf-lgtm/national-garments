@@ -1,5 +1,12 @@
 import { Suspense } from 'react'
+import type { Metadata } from 'next'
 import { TrackOrderClient } from '@/components/track-order-client'
+
+export const metadata: Metadata = {
+  title: 'Track your order',
+  description: 'See where your National Garments order is, with your order number and mobile number.',
+  alternates: { canonical: '/orders/track' },
+}
 
 async function TrackOrderLoader({
   searchParams,
