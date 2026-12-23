@@ -93,7 +93,10 @@ async function main() {
     const categoryId = categories.get(p.categorySlug)!
 
     const existing = await prisma.product.findUnique({ where: { slug: p.slug } })
-    if (existing) {
+    if (existing && existing.origin !== 'CATALOG') {
+      // Changed in the admin screen: what the shop owner saved there wins.
+      console.log(`Skipped ${p.slug}: it was edited in the admin screen.`)
+    } else if (existing) {
       await prisma.product.update({
         where: { id: existing.id },
         data: {

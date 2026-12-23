@@ -102,3 +102,10 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
   '/images/kids/girls/baby-flora-09-2.jpg': [960, 1280],
   '/images/kids/girls/baby-flora-09-3.jpg': [960, 1280],
 }
+
+// Photos uploaded in the admin screen carry their size in the address.
+export function imageSize(src: string): [number, number] {
+  const uploaded = /^\/photos\/[a-f0-9]{32}-(\d+)x(\d+)$/.exec(src)
+  if (uploaded) return [Number(uploaded[1]), Number(uploaded[2])]
+  return IMAGE_SIZES[src] ?? [900, 1200]
+}
