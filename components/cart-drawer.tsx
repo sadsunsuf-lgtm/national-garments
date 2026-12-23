@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect } from 'react'
-import Image from 'next/image'
+import { ProductImage } from '@/components/product-image'
 import Link from 'next/link'
 import { Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react'
 import { useCart } from './cart-provider'
@@ -107,7 +107,7 @@ export function CartDrawer() {
                     onClick={closeDrawer}
                     className="h-24 w-20 shrink-0 overflow-hidden rounded-lg border border-stone-200 bg-white"
                   >
-                    <Image
+                    <ProductImage
                       src={item.image}
                       alt={item.title}
                       width={80}

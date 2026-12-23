@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useMemo, useState } from 'react'
-import Image from 'next/image'
+import { ProductImage } from '@/components/product-image'
 import { useRouter } from 'next/navigation'
 import { Banknote, Check, Minus, Plus, ShieldCheck, ShoppingBag, Truck } from 'lucide-react'
 import { useCart } from './cart-provider'
@@ -135,7 +135,7 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
     <div className="grid gap-10 lg:grid-cols-12">
       <div className="lg:col-span-6">
         <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
-          <Image
+          <ProductImage
             src={product.images[imageIndex] ?? product.images[0]}
             alt={imageIndex === 0 ? product.title : `${product.title}, photo ${imageIndex + 1}`}
             width={600}
@@ -160,7 +160,7 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
                     : 'border-stone-200 hover:border-stone-500'
                 }`}
               >
-                <Image src={src} alt="" width={160} height={213} sizes="80px" className="aspect-[3/4] w-full object-cover" />
+                <ProductImage src={src} alt="" width={160} height={213} sizes="80px" className="aspect-[3/4] w-full object-cover" />
               </button>
             ))}
           </div>

@@ -2,7 +2,7 @@
 
 import { Portal } from '@/components/portal'
 import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
+import { ProductImage } from '@/components/product-image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import gsap from 'gsap'
@@ -71,7 +71,7 @@ export function PhotoWall({ photos }: { photos: WallPhoto[] }) {
                     onClick={() => setOpen(i)}
                     className="group relative block overflow-hidden rounded-2xl bg-white ring-1 ring-[#E9E2D2] transition hover:ring-gold"
                   >
-                    <Image
+                    <ProductImage
                       src={photo.src}
                       alt={photo.alt}
                       width={photo.width}
@@ -135,7 +135,7 @@ function Viewer({ photos, start, onClose }: { photos: WallPhoto[]; start: number
           </button>
         </div>
         <div className="relative flex-1">
-          <Image key={photo.src} src={photo.src} alt={photo.alt} fill sizes="100vw" className="object-contain p-2 sm:p-6" />
+          <ProductImage key={photo.src} src={photo.src} alt={photo.alt} fill sizes="100vw" className="object-contain p-2 sm:p-6" />
           <button type="button" onClick={() => setI((v) => (v - 1 + n) % n)} aria-label="Previous photo" className="absolute left-2 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-night shadow sm:left-6">
             <ChevronLeft className="h-6 w-6" aria-hidden="true" />
           </button>

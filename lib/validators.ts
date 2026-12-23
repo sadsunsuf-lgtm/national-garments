@@ -94,3 +94,42 @@ export const adminToggleProductSchema = z.object({
   isActive: z.boolean().optional(),
   isFeatured: z.boolean().optional(),
 })
+
+// "Add item" / "Edit item" form in the admin screen.
+export const adminProductSchema = z.object({
+  section: z.enum(['girls', 'boys']),
+  title: z.string().trim().min(2, 'Please write the item name.').max(100, 'The item name is too long.'),
+  description: z.string().trim().max(1000, 'The description is too long.'),
+  fabric: z.string().trim().max(100, 'The fabric text is too long.'),
+  careInstructions: z.string().trim().max(200, 'The washing text is too long.'),
+  // How much higher the crossed-out price is; 0 = no crossed-out price.
+  discountPkr: z.number().int().min(0).max(100000),
+  isActive: z.boolean(),
+  isFeatured: z.boolean(),
+  photos: z
+    .array(z.string().regex(/^(\/photos\/[a-f0-9]{32}-\d{1,5}x\d{1,5}|\/images\/[\w./-]+)$/, 'Invalid photo.'))
+    .min(1, 'Please add at least one photo.')
+    .max(10, 'An item can have up to 10 photos.'),
+  variants: z
+    .array(
+      z.object({
+        id: z.string().max(40).optional(), // set when this size and colour already exists
+        colorName: z.string().trim().min(1, 'Please write the colour name.').max(40),
+        colorHex: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Invalid colour.'),
+        size: z.string().trim().min(1).max(12),
+        pricePkr: z.number().int().min(1, 'Please write a price for every size.').max(1000000),
+        // null = the shop owner did not touch it, so keep the current count
+        // (an order may have changed it meanwhile).
+        stock: z.number().int().min(0).max(9999).nullable(),
+      })
+    )
+    .min(1, 'Please choose at least one colour and one size.')
+    .max(200, 'Too many sizes and colours for one item.')
+    .refine(
+      (list) =>
+        new Set(list.map((v) => `${v.colorName.toLowerCase()}|${v.size.toLowerCase()}`)).size === list.length,
+      'The same colour and size is there twice.'
+    ),
+})
+
+export type AdminProductInput = z.infer<typeof adminProductSchema>

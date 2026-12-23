@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProductImage } from "@/components/product-image";
 import Link from "next/link";
 import { formatPkr, parseImagesJson } from "@/lib/format";
 import { compareAtFor } from "@/lib/compare-at";
@@ -63,7 +63,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           href={`/products/${product.slug}`}
           className="relative block aspect-[3/4] overflow-hidden rounded-2xl bg-white ring-1 ring-[#E9E2D2] transition group-hover:ring-gold"
         >
-          <Image
+          <ProductImage
             src={images[0]}
             alt={product.title}
             width={360}

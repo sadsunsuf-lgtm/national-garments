@@ -46,6 +46,12 @@ export async function PATCH(request: Request) {
         },
       })
 
+      // Remember the change, so a later seed does not undo it.
+      await prisma.product.updateMany({
+        where: { id: product.id, origin: 'CATALOG' },
+        data: { origin: 'CATALOG_EDITED' },
+      })
+
       return NextResponse.json({ product })
     }
 
