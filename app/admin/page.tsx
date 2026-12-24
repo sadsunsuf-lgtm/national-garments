@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getServerSession } from '@/lib/session'
 import { prisma } from '@/lib/prisma'
+import { orderConfirmationWhatsAppUrl } from '@/lib/order-whatsapp'
 import { parseImagesJson } from '@/lib/format'
 import { AdminDashboardClient } from '@/components/admin-dashboard-client'
 
@@ -66,6 +67,7 @@ async function AdminLoader({ searchParams }: { searchParams: Promise<{ tab?: str
         itemSummary: o.items
           .map((i) => `${i.productTitle} (${i.size} × ${i.quantity})`)
           .join(', '),
+        confirmWhatsAppUrl: orderConfirmationWhatsAppUrl(o),
       }))}
       initialProducts={products.map((p) => ({
         id: p.id,
