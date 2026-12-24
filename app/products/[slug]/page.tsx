@@ -6,6 +6,7 @@ import { getCatalogData, getProductBySlug } from '@/lib/catalog'
 import { parseImagesJson } from '@/lib/format'
 import { ProductDetailClient } from '@/components/product-detail-client'
 import { ProductCard } from '@/components/product-card'
+import { productJsonLd } from '@/lib/product-json-ld'
 
 export async function generateMetadata({
   params,
@@ -56,6 +57,10 @@ async function ProductPageContent({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: productJsonLd(product) }}
+      />
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-stone-600">
         <Link href="/" className="hover:text-stone-950 hover:underline">
           Home

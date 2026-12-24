@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic'
 
 export default function robots(): MetadataRoute.Robots {
   if (!isIndexingAllowed()) {
-    // Free preview link: keep it out of Google and Bing until the real domain is live.
+    // Indexing is switched off: keep Google and Bing out.
     return { rules: [{ userAgent: '*', disallow: '/' }] }
   }
   const siteUrl = getSiteUrl()
@@ -14,7 +14,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin', '/account', '/checkout', '/orders/', '/api/', '/auth/'],
+        disallow: ['/admin', '/account', '/checkout', '/orders/confirmation', '/api/', '/auth/'],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

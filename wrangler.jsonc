@@ -24,7 +24,10 @@
     "AUTH_TRUST_HOST": "true",
     // The shop's public address. Change to the real domain when it is ready.
     "SITE_URL": "https://national-garments.sadsunsuf.workers.dev",
-    // "false" keeps the preview out of Google/Bing. Set "true" on the real domain.
-    "ALLOW_INDEXING": "false"
+    // "true" lets Google and Bing list the shop. "false" hides it from them.
+    "ALLOW_INDEXING": "true",
+    // The code from Google Search Console's "HTML tag" (only the content="..." part).
+    // It is public, not a secret. Keep it here, or Google stops trusting the owner.
+    "GOOGLE_SITE_VERIFICATION": "vS2gtPGzp_uuUnxiJGnWabCJbImDknyJQkp73YxcxY0"
   }
 }
